@@ -100,7 +100,7 @@ sum = __riscv_pm2wadda_i64 (sum, av, bv);
 
 The instruction computes `sum + a0*b0 + a1*b1`. Its 64-bit accumulator
 occupies an even/odd GPR pair on RV32, with the low word in the even register.
-RV64 uses four halfwords and `__riscv_pm4adda_i16x4`, accumulating into one
+RV64 uses four halfwords and `__riscv_pm4adda_i64`, accumulating into one
 64-bit GPR. Ordinary scalar tails cover the remaining samples without
 overreading either array.
 
@@ -112,7 +112,7 @@ intrinsics would also change the sum-then-round result.
 
 The bundled header implements the selected load and arithmetic APIs. The
 [intrinsic reference](../../docs/spec/P-ext-intrinsics.adoc) documents
-`pm2wadda_i64` and `pm4adda_i16x4`. The runner checks the generated instructions.
+`pm2wadda_i64` and `pm4adda_i64`. The runner checks the generated instructions.
 
 ## Causal FIR and history
 

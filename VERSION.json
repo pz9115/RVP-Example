@@ -1,8 +1,9 @@
 {
   "project": "RVP-Example",
   "repository": "https://github.com/pz9115/RVP-Example",
-  "date": "2026-11-06",
-  "purpose": "RV32 and RV64 P grayscale image SAD and block matching",
+  "date": "2026-11-23",
+  "purpose": "RV32 and RV64 P image block matching, Q15 dot product and FIR",
+  "demo_header_backport": "patches/q15-dot-api.patch",
   "host_build": {"architecture": "x86_64", "os": "Ubuntu 24.04.2 LTS", "glibc": "2.39"},
   "targets": {
     "rv32": {"target": "riscv32-unknown-linux-gnu", "abi": "ilp32",

@@ -324,12 +324,12 @@ The shift amounts for slx and srx are taken modulo the input size.
 
 | `int32_t __riscv_sati_i32(int32_t rs1, const unsigned width);`
 | `sati`(RV32), +
-  `psati.w`(RV64)
+  `psati.w`, `sext.w`+`sati`(RV64)
 | 1 ≤ width ≤ 32
 
 | `uint32_t __riscv_usati_u32(int32_t rs1, const unsigned width);`
 | `usati`(RV32), +
-  `pusati.w`(RV64)
+  `pusati.w`, `sext.w`+`usati`(RV64)
 | 0 ≤ width ≤ 31
 |===
 
@@ -1143,16 +1143,16 @@ Adds a scalar to every element of a packed value.
 | Prototype
 | Instruction
 
-| `uint8x4_t __riscv_pabs_i8x4(int8x4_t rs1);`
+| `uint8x4_t __riscv_pabs_u8x4(int8x4_t rs1);`
 | `pabs.b`
 
-| `uint16x2_t __riscv_pabs_i16x2(int16x2_t rs1);`
+| `uint16x2_t __riscv_pabs_u16x2(int16x2_t rs1);`
 | `pabs.h`
 
-| `uint8x4_t __riscv_pabd_i8x4(int8x4_t rs1, int8x4_t rs2);`
+| `uint8x4_t __riscv_pabd_u8x4(int8x4_t rs1, int8x4_t rs2);`
 | `pabd.b`
 
-| `uint16x2_t __riscv_pabd_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `uint16x2_t __riscv_pabd_u16x2(int16x2_t rs1, int16x2_t rs2);`
 | `pabd.h`
 
 | `uint8x4_t __riscv_pabdu_u8x4(uint8x4_t rs1, uint8x4_t rs2);`
@@ -1170,16 +1170,16 @@ Adds a scalar to every element of a packed value.
 | Prototype
 | Instruction
 
-| `uint8x8_t __riscv_pabs_i8x8(int8x8_t rs1);`
+| `uint8x8_t __riscv_pabs_u8x8(int8x8_t rs1);`
 | `pabs.b`(RV64), `pabs.db`(RV32)
 
-| `uint16x4_t __riscv_pabs_i16x4(int16x4_t rs1);`
+| `uint16x4_t __riscv_pabs_u16x4(int16x4_t rs1);`
 | `pabs.h`(RV64), `pabs.dh`(RV32)
 
-| `uint8x8_t __riscv_pabd_i8x8(int8x8_t rs1, int8x8_t rs2);`
+| `uint8x8_t __riscv_pabd_u8x8(int8x8_t rs1, int8x8_t rs2);`
 | `pabd.b`(RV64), `pabd.db`(RV32)
 
-| `uint16x4_t __riscv_pabd_i16x4(int16x4_t rs1, int16x4_t rs2);`
+| `uint16x4_t __riscv_pabd_u16x4(int16x4_t rs1, int16x4_t rs2);`
 | `pabd.h`(RV64), `pabd.dh`(RV32)
 
 | `uint8x8_t __riscv_pabdu_u8x8(uint8x8_t rs1, uint8x8_t rs2);`
@@ -1195,6 +1195,11 @@ Adds a scalar to every element of a packed value.
 
 ==== 32-bit
 
+On RV64, `ppaireo.w tmp, rs1, rs2` combines the low word of `rs1` with the
+high word of `rs2`. The reduction uses `tmp` and `rs2` as its sources, so the
+upper four byte differences are zero. Zero-extending both inputs before the
+reduction gives the same result.
+
 [cols="62%,38%"]
 |===
 | Prototype
@@ -1204,14 +1209,14 @@ l|
 uint32_t
 __riscv_pabdsumu_u8x4_u32(uint8x4_t rs1, uint8x4_t rs2);
 | `pabdsumu.b`(RV32), +
-  `zext.w`+`pabdsumu.b`(RV64)
+  `ppaireo.w`+`pabdsumu.b`(RV64)
 
 l|
 uint32_t
 __riscv_pabdsumau_u8x4_u32(uint32_t rd, uint8x4_t rs1,
                            uint8x4_t rs2);
 | `pabdsumau.b`(RV32), +
-  `zext.w`+`pabdsumau.b`(RV64)
+  `ppaireo.w`+`pabdsumau.b`(RV64)
 |===
 
 
@@ -1292,7 +1297,7 @@ Sum every element together to produce and add result to scalar accumulator.
 
 ==== 32-bit
 
-[cols="70%,30%"]
+[cols="67%,33%"]
 |===
 | Prototype
 | Instruction
@@ -1301,25 +1306,25 @@ l|
 int32_t
 __riscv_predsum_i8x4_i32(int8x4_t rs1, int32_t rs2);
 | `predsum.bs`(RV32), +
-  `zext.w`+`predsum.bs`(RV64)
+  `zext.w`/`pack`+`predsum.bs`(RV64)
 
 l|
 uint32_t
 __riscv_predsumu_u8x4_u32(uint8x4_t rs1, uint32_t rs2);
 | `predsumu.bs`(RV32), +
-  `zext.w`+`predsumu.bs`(RV64)
+  `zext.w`/`pack`+`predsumu.bs`(RV64)
 
 l|
 int32_t
 __riscv_predsum_i16x2_i32(int16x2_t rs1, int32_t rs2);
 | `predsum.hs`(RV32), +
-  `zext.w`+`predsum.hs`(RV64)
+  `zext.w`/`pack`+`predsum.hs`(RV64)
 
 l|
 uint32_t
 __riscv_predsumu_u16x2_u32(uint16x2_t rs1, uint32_t rs2);
 | `predsumu.hs`(RV32), +
-  `zext.w`+`predsumu.hs`(RV64)
+  `zext.w`/`pack`+`predsumu.hs`(RV64)
 |===
 
 
@@ -1327,7 +1332,7 @@ __riscv_predsumu_u16x2_u32(uint16x2_t rs1, uint32_t rs2);
 
 Intrinsics are provided with 32-bit and 64-bit accumulator for maximum software compatibility between RV32 and RV64.
 
-[cols="70%,30%"]
+[cols="67%,33%"]
 |===
 | Prototype
 | Instruction
@@ -1999,11 +2004,11 @@ Saturate every element to the specified width.
 <<<
 === Packed Shift
 
-Shift each element in a packed type by the same amount. Compiler will choose an
-immediate form when possible.
-
-All shift amounts are taken modulo 32. If the shift amount exceeds the element
-size, the result is all zeros or all sign bits.
+Each element is shifted by the same effective amount, `n = shamt & 31`.
+When `n` is at least the element width, left shifts and logical right shifts
+produce zero, and arithmetic right shifts fill the element with its sign bit.
+For example, a byte shifted left by 8 becomes zero, while a shift amount of
+32 leaves the byte unchanged. The compiler may use an equivalent immediate form.
 
 ==== 32-bit
 
@@ -2645,7 +2650,7 @@ __riscv_psshlr_s_u32x2(uint32x2_t rs1, int shamt);
 | `pzext.w.h`(RV64), `pzext.dw.h`(RV32)
 
 | `uint32x2_t __riscv_pwunzipuo_u32x2(uint16x4_t rs1);`
-| `ppairo.h`(rs2=0), `psrliw`(imm=16)(RV64), `ppairo.dh`(rs2_p=0), `psrli.dw`(imm=16)(RV32)
+| `ppairo.h`(rs2=0), `psrli.w`(imm=16)(RV64), `ppairo.dh`(rs2_p=0), `psrli.dw`(imm=16)(RV32)
 
 | `int16x4_t __riscv_pwunziphe_i16x4(int8x8_t rs1);`
 | `pslli.h`(imm=8)(RV64), `pslli.dh`(imm=8)(RV32)
@@ -2812,8 +2817,9 @@ __riscv_pwsubau_u32x2(uint32x2_t rd,
 <<<
 === Packed Widening Shift
 
-All shift amounts are taken modulo 32. If the shift amount exceeds the result
-element size, the result is all zeros or all sign bits.
+Each input element is extended to the result width and shifted left by
+`n = shamt & 31`. When `n` is at least the result element width, both signed
+and unsigned forms produce zero.
 
 [cols="63%,37%"]
 |===
@@ -2855,8 +2861,11 @@ __riscv_pwsla_s_i32x2(int16x2_t rs1, unsigned shamt);
 <<<
 === Packed Narrowing Shift
 
-All shift amounts are taken modulo 32. If the shift amount exceeds the input
-element size, the result is all zeros or all sign bits.
+Each input element is shifted right by `n = shamt & 31` before narrowing.
+When `n` is at least the input element width, the logical shift produces zero.
+The arithmetic shift without rounding produces -1 for a negative input and
+zero otherwise. The rounded arithmetic shift produces zero for every input
+in this range.
 
 [cols="63%,37%"]
 |===
@@ -2910,8 +2919,16 @@ __riscv_pnsrar_s_i16x2(int32x2_t rs1, unsigned shamt);
 <<<
 === Packed Narrowing Clip
 
-All shift amounts are taken modulo 32. If the shift amount exceeds the input
-element size, the result is all zeros or all sign bits.
+Each input element is shifted right by `n = shamt & 31`, with rounding where
+specified, then clipped to the result range. When `n` is at least the input
+element width, the unrounded unsigned form produces zero. The unrounded signed
+form produces -1 for a negative input and zero otherwise. The rounded signed
+form produces zero.
+
+For the rounded unsigned form, shifting by exactly the input element width
+produces the value of the input's most significant bit (0 or 1). A larger
+effective shift produces zero. For example, a 16-bit input of `0x8000`
+produces 1 for `n = 16` and zero for `n = 17`.
 
 [cols="60%,40%"]
 |===
@@ -3959,43 +3976,43 @@ __riscv_maccsu_w11_i64(int64_t rd, int32x2_t rs1, uint32x2_t rs2);
 | Prototype
 | Instruction
 
-| `int32_t __riscv_pm4add_i8x4(int8x4_t rs1, int8x4_t rs2);`
+| `int32_t __riscv_pm4add_i32(int8x4_t rs1, int8x4_t rs2);`
 | `pm4add.b`
 
-| `int32_t __riscv_pm2add_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pm2add_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pm2add.h`
 
-| `int32_t __riscv_pm2add_x_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pm2add_x_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pm2add.hx`
 
-| `uint32_t __riscv_pm4addu_u8x4(uint8x4_t rs1, uint8x4_t rs2);`
+| `uint32_t __riscv_pm4addu_u32(uint8x4_t rs1, uint8x4_t rs2);`
 | `pm4addu.b`
 
-| `uint32_t __riscv_pm2addu_u16x2(uint16x2_t rs1, uint16x2_t rs2);`
+| `uint32_t __riscv_pm2addu_u32(uint16x2_t rs1, uint16x2_t rs2);`
 | `pm2addu.h`
 
-| `int32_t __riscv_pmq2add_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pmq2add_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pmq2add.h`
 
-| `int32_t __riscv_pmqr2add_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pmqr2add_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pmqr2add.h`
 
-| `int32_t __riscv_pm2sadd_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pm2sadd_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pm2sadd.h`
 
-| `int32_t __riscv_pm2sadd_x_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pm2sadd_x_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pm2sadd.hx`
 
-| `int32_t __riscv_pm2sub_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pm2sub_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pm2sub.h`
 
-| `int32_t __riscv_pm2sub_x_i16x2(int16x2_t rs1, int16x2_t rs2);`
+| `int32_t __riscv_pm2sub_x_i32(int16x2_t rs1, int16x2_t rs2);`
 | `pm2sub.hx`
 
-| `int32_t __riscv_pm4addsu_i8x4(int8x4_t rs1, uint8x4_t rs2);`
+| `int32_t __riscv_pm4addsu_i32(int8x4_t rs1, uint8x4_t rs2);`
 | `pm4addsu.b`
 
-| `int32_t __riscv_pm2addsu_i16x2(int16x2_t rs1, uint16x2_t rs2);`
+| `int32_t __riscv_pm2addsu_i32(int16x2_t rs1, uint16x2_t rs2);`
 | `pm2addsu.h`
 |===
 
@@ -4009,145 +4026,145 @@ __riscv_maccsu_w11_i64(int64_t rd, int32x2_t rs1, uint32x2_t rs2);
 
 l|
 int32x2_t
-__riscv_pm4add_i8x8(int8x8_t rs1, int8x8_t rs2);
+__riscv_pm4add_i32x2(int8x8_t rs1, int8x8_t rs2);
 | `pm4add.b`(RV64), +
   2x `pm4add.b`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2add_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2add_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pm2add.h`(RV64), +
   2x `pm2add.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2add_x_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2add_x_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pm2add.hx`(RV64), +
   2x `pm2add.hx`(RV32)
 
 l|
 uint32x2_t
-__riscv_pm4addu_u8x8(uint8x8_t rs1, uint8x8_t rs2);
+__riscv_pm4addu_u32x2(uint8x8_t rs1, uint8x8_t rs2);
 | `pm4addu.b`(RV64), +
   2x `pm4addu.b`(RV32)
 
 l|
 uint32x2_t
-__riscv_pm2addu_u16x4(uint16x4_t rs1, uint16x4_t rs2);
+__riscv_pm2addu_u32x2(uint16x4_t rs1, uint16x4_t rs2);
 | `pm2addu.h`(RV64), +
   2x `pm2addu.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pmq2add_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pmq2add_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pmq2add.h`(RV64), +
   2x `pmq2add.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pmqr2add_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pmqr2add_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pmqr2add.h`(RV64), +
   2x `pmqr2add.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2sadd_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2sadd_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pm2sadd.h`(RV64), +
   2x `pm2sadd.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2sadd_x_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2sadd_x_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pm2sadd.hx`(RV64), +
   2x `pm2sadd.hx`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2sub_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2sub_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pm2sub.h`(RV64), +
   2x `pm2sub.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2sub_x_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2sub_x_i32x2(int16x4_t rs1, int16x4_t rs2);
 | `pm2sub.hx`(RV64), +
   2x `pm2sub.hx`(RV32)
 
 l|
 int32x2_t
-__riscv_pm4addsu_i8x8(int8x8_t rs1, uint8x8_t rs2);
+__riscv_pm4addsu_i32x2(int8x8_t rs1, uint8x8_t rs2);
 | `pm4addsu.b`(RV64), +
   2x `pm4addsu.b`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2addsu_i16x4(int16x4_t rs1, uint16x4_t rs2);
+__riscv_pm2addsu_i32x2(int16x4_t rs1, uint16x4_t rs2);
 | `pm2addsu.h`(RV64), +
   2x `pm2addsu.h`(RV32)
 
 l|
 int64_t
-__riscv_pm2add_i32x2(int32x2_t rs1, int32x2_t rs2);
+__riscv_pm2add_i64(int32x2_t rs1, int32x2_t rs2);
 | `pm2add.w`(RV64), +
   `wmul`+`wmacc`(RV32)
 
 l|
 int64_t
-__riscv_pm2add_x_i32x2(int32x2_t rs1, int32x2_t rs2);
+__riscv_pm2add_x_i64(int32x2_t rs1, int32x2_t rs2);
 | `pm2add.wx`(RV64), +
   `wmul`+`wmacc`(RV32)
 
 l|
 uint64_t
-__riscv_pm2addu_u32x2(uint32x2_t rs1, uint32x2_t rs2);
+__riscv_pm2addu_u64(uint32x2_t rs1, uint32x2_t rs2);
 | `pm2addu.w`(RV64), +
   `wmulu`+`wmaccu`(RV32)
 
 l|
 int64_t
-__riscv_pmq2add_i32x2(int32x2_t rs1, int32x2_t rs2);
+__riscv_pmq2add_i64(int32x2_t rs1, int32x2_t rs2);
 | `pmq2add.w`(RV64), +
   `mvd`(rs1_p=x0)\+`mqwacc`+`mqwacc`(RV32)
 
 l|
 int64_t
-__riscv_pm2sub_i32x2(int32x2_t rs1, int32x2_t rs2);
+__riscv_pm2sub_i64(int32x2_t rs1, int32x2_t rs2);
 | `pm2sub.w`(RV64), +
   `wmul`\+`wmul`+`subd`(RV32)
 
 l|
 int64_t
-__riscv_pm2sub_x_i32x2(int32x2_t rs1, int32x2_t rs2);
+__riscv_pm2sub_x_i64(int32x2_t rs1, int32x2_t rs2);
 | `pm2sub.wx`(RV64), +
   `wmul`\+`wmul`+`subd`(RV32)
 
 l|
 int64_t
-__riscv_pm2addsu_i32x2(int32x2_t rs1, uint32x2_t rs2);
+__riscv_pm2addsu_i64(int32x2_t rs1, uint32x2_t rs2);
 | `pm2addsu.w`(RV64), +
   `wmulsu`+`wmaccsu`(RV32)
 
 l|
 int64_t
-__riscv_pmqr2add_i32x2(int32x2_t rs1, int32x2_t rs2);
+__riscv_pmqr2add_i64(int32x2_t rs1, int32x2_t rs2);
 | `pmqr2add.w`(RV64), +
   `mvd`(rs1_p=x0)\+`mqrwacc`+`mqrwacc`(RV32)
 
 l|
 int64_t
-__riscv_pm4add_i16x4(int16x4_t rs1, int16x4_t rs2);
+__riscv_pm4add_i64(int16x4_t rs1, int16x4_t rs2);
 | `pm4add.h`(RV64), +
   `pm2wadd.h`+`pm2wadda.h`(RV32)
 
 l|
 uint64_t
-__riscv_pm4addu_u16x4(uint16x4_t rs1, uint16x4_t rs2);
+__riscv_pm4addu_u64(uint16x4_t rs1, uint16x4_t rs2);
 | `pm4addu.h`(RV64), +
   `pm2waddu.h`+`pm2waddau.h`(RV32)
 
 l|
 int64_t
-__riscv_pm4addsu_i16x4(int16x4_t rs1, uint16x4_t rs2);
+__riscv_pm4addsu_i64(int16x4_t rs1, uint16x4_t rs2);
 | `pm4addsu.h`(RV64), +
   `pm2waddsu.h`+`pm2waddasu.h`(RV32)
 |===
@@ -4165,57 +4182,57 @@ __riscv_pm4addsu_i16x4(int16x4_t rs1, uint16x4_t rs2);
 
 l|
 int32_t
-__riscv_pm4adda_i8x4(int32_t rd, int8x4_t rs1, int8x4_t rs2);
+__riscv_pm4adda_i32(int32_t rd, int8x4_t rs1, int8x4_t rs2);
 | `pm4adda.b`
 
 l|
 int32_t
-__riscv_pm2adda_i16x2(int32_t rd, int16x2_t rs1, int16x2_t rs2);
+__riscv_pm2adda_i32(int32_t rd, int16x2_t rs1, int16x2_t rs2);
 | `pm2adda.h`
 
 l|
 int32_t
-__riscv_pm2adda_x_i16x2(int32_t rd, int16x2_t rs1, int16x2_t rs2);
+__riscv_pm2adda_x_i32(int32_t rd, int16x2_t rs1, int16x2_t rs2);
 | `pm2adda.hx`
 
 l|
 uint32_t
-__riscv_pm4addau_u8x4(uint32_t rd, uint8x4_t rs1, uint8x4_t rs2);
+__riscv_pm4addau_u32(uint32_t rd, uint8x4_t rs1, uint8x4_t rs2);
 | `pm4addau.b`
 
 l|
 uint32_t
-__riscv_pm2addau_u16x2(uint32_t rd, uint16x2_t rs1, uint16x2_t rs2);
+__riscv_pm2addau_u32(uint32_t rd, uint16x2_t rs1, uint16x2_t rs2);
 | `pm2addau.h`
 
 l|
 int32_t
-__riscv_pmq2adda_i16x2(int32_t rd, int16x2_t rs1, int16x2_t rs2);
+__riscv_pmq2adda_i32(int32_t rd, int16x2_t rs1, int16x2_t rs2);
 | `pmq2adda.h`
 
 l|
 int32_t
-__riscv_pmqr2adda_i16x2(int32_t rd, int16x2_t rs1, int16x2_t rs2);
+__riscv_pmqr2adda_i32(int32_t rd, int16x2_t rs1, int16x2_t rs2);
 | `pmqr2adda.h`
 
 l|
 int32_t
-__riscv_pm2suba_i16x2(int32_t rd, int16x2_t rs1, int16x2_t rs2);
+__riscv_pm2suba_i32(int32_t rd, int16x2_t rs1, int16x2_t rs2);
 | `pm2suba.h`
 
 l|
 int32_t
-__riscv_pm2suba_x_i16x2(int32_t rd, int16x2_t rs1, int16x2_t rs2);
+__riscv_pm2suba_x_i32(int32_t rd, int16x2_t rs1, int16x2_t rs2);
 | `pm2suba.hx`
 
 l|
 int32_t
-__riscv_pm4addasu_i8x4(int32_t rd, int8x4_t rs1, uint8x4_t rs2);
+__riscv_pm4addasu_i32(int32_t rd, int8x4_t rs1, uint8x4_t rs2);
 | `pm4addasu.b`
 
 l|
 int32_t
-__riscv_pm2addasu_i16x2(int32_t rd, int16x2_t rs1, uint16x2_t rs2);
+__riscv_pm2addasu_i32(int32_t rd, int16x2_t rs1, uint16x2_t rs2);
 | `pm2addasu.h`
 |===
 
@@ -4229,153 +4246,153 @@ __riscv_pm2addasu_i16x2(int32_t rd, int16x2_t rs1, uint16x2_t rs2);
 
 l|
 int32x2_t
-__riscv_pm4adda_i8x8(int32x2_t rd, int8x8_t rs1,
+__riscv_pm4adda_i32x2(int32x2_t rd, int8x8_t rs1,
                      int8x8_t rs2);
 | `pm4adda.b`(RV64), +
   2x `pm4adda.b`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2adda_i16x4(int32x2_t rd, int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2adda_i32x2(int32x2_t rd, int16x4_t rs1, int16x4_t rs2);
 | `pm2adda.h`(RV64), +
   2x `pm2adda.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2adda_x_i16x4(int32x2_t rd, int16x4_t rs1, int16x4_t rs2);
+__riscv_pm2adda_x_i32x2(int32x2_t rd, int16x4_t rs1, int16x4_t rs2);
 | `pm2adda.hx`(RV64), +
   2x `pm2adda.hx`(RV32)
 
 l|
 uint32x2_t
-__riscv_pm4addau_u8x8(uint32x2_t rd, uint8x8_t rs1,
-                      uint8x8_t rs2);
+__riscv_pm4addau_u32x2(uint32x2_t rd, uint8x8_t rs1,
+                       uint8x8_t rs2);
 | `pm4addau.b`(RV64), +
   2x `pm4addau.b`(RV32)
 
 l|
 uint32x2_t
-__riscv_pm2addau_u16x4(uint32x2_t rd, uint16x4_t rs1,
+__riscv_pm2addau_u32x2(uint32x2_t rd, uint16x4_t rs1,
                        uint16x4_t rs2);
 | `pm2addau.h`(RV64), +
   2x `pm2addau.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pmq2adda_i16x4(int32x2_t rd, int16x4_t rs1,
+__riscv_pmq2adda_i32x2(int32x2_t rd, int16x4_t rs1,
                        int16x4_t rs2);
 | `pmq2adda.h`(RV64), +
   2x `pmq2adda.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pmqr2adda_i16x4(int32x2_t rd, int16x4_t rs1,
+__riscv_pmqr2adda_i32x2(int32x2_t rd, int16x4_t rs1,
                         int16x4_t rs2);
 | `pmqr2adda.h`(RV64), +
   2x `pmqr2adda.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2suba_i16x4(int32x2_t rd, int16x4_t rs1,
+__riscv_pm2suba_i32x2(int32x2_t rd, int16x4_t rs1,
                       int16x4_t rs2);
 | `pm2suba.h`(RV64), +
   2x `pm2suba.h`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2suba_x_i16x4(int32x2_t rd, int16x4_t rs1,
+__riscv_pm2suba_x_i32x2(int32x2_t rd, int16x4_t rs1,
                         int16x4_t rs2);
 | `pm2suba.hx`(RV64), +
   2x `pm2suba.hx`(RV32)
 
 l|
 int32x2_t
-__riscv_pm4addasu_i8x8(int32x2_t rd, int8x8_t rs1,
-                       uint8x8_t rs2);
+__riscv_pm4addasu_i32x2(int32x2_t rd, int8x8_t rs1,
+                        uint8x8_t rs2);
 | `pm4addasu.b`(RV64), +
   2x `pm4addasu.b`(RV32)
 
 l|
 int32x2_t
-__riscv_pm2addasu_i16x4(int32x2_t rd, int16x4_t rs1,
-                         uint16x4_t rs2);
+__riscv_pm2addasu_i32x2(int32x2_t rd, int16x4_t rs1,
+                        uint16x4_t rs2);
 | `pm2addasu.h`(RV64), +
   2x `pm2addasu.h`(RV32)
 
 l|
 int64_t
-__riscv_pm2adda_i32x2(int64_t rd, int32x2_t rs1,
-                      int32x2_t rs2);
+__riscv_pm2adda_i64(int64_t rd, int32x2_t rs1,
+                    int32x2_t rs2);
 | `pm2adda.w`(RV64), +
   `wmacc`+`wmacc`(RV32)
 
 l|
 int64_t
-__riscv_pm2adda_x_i32x2(int64_t rd, int32x2_t rs1,
-                        int32x2_t rs2);
+__riscv_pm2adda_x_i64(int64_t rd, int32x2_t rs1,
+                      int32x2_t rs2);
 | `pm2adda.wx`(RV64), +
   `wmacc`+`wmacc`(RV32)
 
 l|
 uint64_t
-__riscv_pm2addau_u32x2(uint64_t rd, uint32x2_t rs1,
-                       uint32x2_t rs2);
+__riscv_pm2addau_u64(uint64_t rd, uint32x2_t rs1,
+                     uint32x2_t rs2);
 | `pm2addau.w`(RV64), +
   `wmaccu`+`wmaccu`(RV32)
 
 l|
 int64_t
-__riscv_pmq2adda_i32x2(int64_t rd, int32x2_t rs1,
-                       int32x2_t rs2);
+__riscv_pmq2adda_i64(int64_t rd, int32x2_t rs1,
+                     int32x2_t rs2);
 | `pmq2adda.w`(RV64), +
   `mqwacc`+`mqwacc`(RV32)
 
 l|
 int64_t
-__riscv_pm2suba_i32x2(int64_t rd, int32x2_t rs1,
-                      int32x2_t rs2);
+__riscv_pm2suba_i64(int64_t rd, int32x2_t rs1,
+                    int32x2_t rs2);
 | `pm2suba.w`(RV64), +
   `wmacc`\+`wmul`+`subd`(RV32)
 
 l|
 int64_t
-__riscv_pm2suba_x_i32x2(int64_t rd, int32x2_t rs1,
-                        int32x2_t rs2);
+__riscv_pm2suba_x_i64(int64_t rd, int32x2_t rs1,
+                      int32x2_t rs2);
 | `pm2suba.wx`(RV64), +
   `wmacc`\+`wmul`+`subd`(RV32)
 
 l|
 int64_t
-__riscv_pm2addasu_i32x2(int64_t rd, int32x2_t rs1,
-                        uint32x2_t rs2);
+__riscv_pm2addasu_i64(int64_t rd, int32x2_t rs1,
+                      uint32x2_t rs2);
 | `pm2addasu.w`(RV64), +
   `wmaccsu`+`wmaccsu`(RV32)
 
 l|
 int64_t
-__riscv_pmqr2adda_i32x2(int64_t rd, int32x2_t rs1,
-                        int32x2_t rs2);
+__riscv_pmqr2adda_i64(int64_t rd, int32x2_t rs1,
+                      int32x2_t rs2);
 | `pmqr2adda.w`(RV64), +
   `mqrwacc`+`mqrwacc`(RV32)
 
 l|
 int64_t
-__riscv_pm4adda_i16x4(int64_t rd, int16x4_t rs1,
-                      int16x4_t rs2);
+__riscv_pm4adda_i64(int64_t rd, int16x4_t rs1,
+                    int16x4_t rs2);
 | `pm4adda.h`(RV64), +
   `pm2wadda.h`+`pm2wadda.h`(RV32)
 
 l|
 uint64_t
-__riscv_pm4addau_u16x4(uint64_t rd, uint16x4_t rs1,
-                       uint16x4_t rs2);
+__riscv_pm4addau_u64(uint64_t rd, uint16x4_t rs1,
+                     uint16x4_t rs2);
 | `pm4addau.h`(RV64), +
   `pm2waddau.h`+`pm2waddau.h`(RV32)
 
 l|
 int64_t
-__riscv_pm4addasu_i16x4(int64_t rd, int16x4_t rs1,
-                        uint16x4_t rs2);
+__riscv_pm4addasu_i64(int64_t rd, int16x4_t rs1,
+                      uint16x4_t rs2);
 | `pm4addasu.h`(RV64), +
   `pm2waddasu.h`+`pm2waddasu.h`(RV32)
 |===
@@ -4735,19 +4752,19 @@ l|
 int64_t
 __riscv_pm2wadd_i64(int16x2_t rs1, int16x2_t rs2);
 | `pm2wadd.h`(RV32), +
-  `zext.w`+`pm4add.h`(RV64)
+  `zext.w`/`pack`+`pm4add.h`(RV64)
 
 l|
 int64_t
 __riscv_pm2wadd_x_i64(int16x2_t rs1, int16x2_t rs2);
 | `pm2wadd.hx`(RV32), +
-  `zext.w`\+`ppairoe.h`+`pm4add.h`(RV64)
+  `zext.w`/`pack`\+`ppairoe.h`+`pm4add.h`(RV64)
 
 l|
 uint64_t
 __riscv_pm2waddu_u64(uint16x2_t rs1, uint16x2_t rs2);
 | `pm2waddu.h`(RV32), +
-  `zext.w`+`pm4addu.h`(RV64)
+  `zext.w`/`pack`+`pm4addu.h`(RV64)
 
 l|
 int64_t
@@ -4765,7 +4782,7 @@ l|
 int64_t
 __riscv_pm2waddsu_i64(int16x2_t rs1, uint16x2_t rs2);
 | `pm2waddsu.h`(RV32), +
-  `zext.w`+`pm4addsu.h`(RV64)
+  `zext.w`/`pack`+`pm4addsu.h`(RV64)
 |===
 
 
@@ -4784,42 +4801,42 @@ int64_t
 __riscv_pm2wadda_i64(int64_t rd, int16x2_t rs1,
                      int16x2_t rs2);
 | `pm2wadda.h`(RV32), +
-  `zext.w`+`pm4adda.h`(RV64)
+  `zext.w`/`pack`+`pm4adda.h`(RV64)
 
 l|
 int64_t
 __riscv_pm2wadda_x_i64(int64_t rd, int16x2_t rs1,
                        int16x2_t rs2);
 | `pm2wadda.hx`(RV32), +
-  `zext.w`\+`ppairoe.h`+`pm4adda.h`(RV64)
+  `zext.w`/`pack`\+`ppairoe.h`+`pm4adda.h`(RV64)
 
 l|
 uint64_t
 __riscv_pm2waddau_u64(uint64_t rd, uint16x2_t rs1,
                       uint16x2_t rs2);
 | `pm2waddau.h`(RV32), +
-  `zext.w`+`pm4addau.h`(RV64)
+  `zext.w`/`pack`+`pm4addau.h`(RV64)
 
 l|
 int64_t
 __riscv_pm2wsuba_i64(int64_t rd, int16x2_t rs1,
                      int16x2_t rs2);
 | `pm2wsuba.h`(RV32), +
-  `zext.w`\+`pm2sub.h`+`predsum.ws`(RV64)
+  `zext.w`/`pack`\+`pm2sub.h`+`predsum.ws`(RV64)
 
 l|
 int64_t
 __riscv_pm2wsuba_x_i64(int64_t rd, int16x2_t rs1,
                        int16x2_t rs2);
 | `pm2wsuba.hx`(RV32), +
-  `zext.w`\+`pm2sub.hx`+`predsum.ws`(RV64)
+  `zext.w`/`pack`\+`pm2sub.hx`+`predsum.ws`(RV64)
 
 l|
 int64_t
 __riscv_pm2waddasu_i64(int64_t rd, int16x2_t rs1,
                        uint16x2_t rs2);
 | `pm2waddasu.h`(RV32), +
-  `zext.w`+`pm4addasu.h`(RV64)
+  `zext.w`/`pack`+`pm4addasu.h`(RV64)
 |===
 
 

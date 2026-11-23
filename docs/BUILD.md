@@ -27,6 +27,11 @@ source copy under the build directory. Original sources are not modified.
 An already-applied fix is accepted; an unexpected pattern stops the build.
 The standalone carry regression and large-image SAD test cover this fix.
 
+The bundled headers expose the current Q15 dot-product name,
+`__riscv_pm4adda_i64`. When rebuilding from the older GCC sources, the
+recipe adds that spelling to the installed header using `patches/q15-dot-api.patch`.
+The underlying multiply-accumulate instruction is unchanged.
+
 ## Build
 
 Host tools: GCC/G++, Make, patch, flex, bison, texinfo, gawk, Python, Ninja and

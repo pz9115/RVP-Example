@@ -36,7 +36,7 @@ dot_p_body (const int16_t *a, const int16_t *b, size_t count)
     {
       int16x4_t av = __riscv_pld_i16x4 ((int16_t *) (a + i));
       int16x4_t bv = __riscv_pld_i16x4 ((int16_t *) (b + i));
-      sum = __riscv_pm4adda_i16x4 (sum, av, bv);
+      sum = __riscv_pm4adda_i64 (sum, av, bv);
     }
 #endif
 

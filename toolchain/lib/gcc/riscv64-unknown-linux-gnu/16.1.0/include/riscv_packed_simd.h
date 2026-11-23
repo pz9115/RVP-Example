@@ -2171,6 +2171,13 @@ CREATE_RVP_INTRINSIC(uint64_t, pm4addau_u16x4, uint64_t, uint16x4_t, uint16x4_t)
 CREATE_RVP_INTRINSIC(int64_t, pm4addasu_i16x4, int64_t, int16x4_t, uint16x4_t)
 #endif
 
+/* The draft names the Q15 dot accumulator after its 64-bit result.  */
+RVP_OP_ATTRS int64_t
+__riscv_pm4adda_i64 (int64_t __acc, int16x4_t __a, int16x4_t __b)
+{
+  return __riscv_pm4adda_i16x4 (__acc, __a, __b);
+}
+
 /* Packed Multiply High Parts.  */
 /* b-series i16x2 (both ISAs, single insn): pmulh.h.bN/pmulhsu.h.bN  */
 CREATE_RVP_INTRINSIC(int16x2_t, pmulh_b0_i16x2, int16x2_t, int8x4_t)

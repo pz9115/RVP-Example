@@ -1,0 +1,81 @@
+diff --git a/target/riscv/tcg/psimd_helper.c b/target/riscv/tcg/psimd_helper.c
+index 7057187c8..b50766191 100644
+--- a/target/riscv/tcg/psimd_helper.c
++++ b/target/riscv/tcg/psimd_helper.c
+@@ -1618,10 +1618,11 @@ uint64_t HELPER(NAME)(CPURISCVState *env, uint32_t rs1, uint32_t rs2,     \
+ /*
+  * Generate an RV32 widening-left-shift helper.  rs1 supplies narrow lanes
+  * and rs2 carries the immediate or scalar shift amount masked by SHMASK.
++ * Shift in unsigned arithmetic before truncating to the output lane width.
+  * Used for PWSLL[I].B/H, PWSLA[I].B/H, WSLL[I], and WSLA[I].
+  */
+-#define GEN_PSIMD_WIDEN_SHIFT(NAME, ETYPE, WTYPE, OTYPE, ELEMS, IBITS,    \
+-                              OBITS, IMASK, SHMASK)                       \
++#define GEN_PSIMD_WIDEN_SHIFT(NAME, ETYPE, OTYPE, ELEMS, IBITS, OBITS,     \
++                              IMASK, SHMASK)                              \
+ uint64_t HELPER(NAME)(CPURISCVState *env, uint32_t rs1, uint32_t rs2)     \
+ {                                                                         \
+     uint64_t rd = 0;                                                      \
+@@ -1629,7 +1630,7 @@ uint64_t HELPER(NAME)(CPURISCVState *env, uint32_t rs1, uint32_t rs2)     \
+                                                                           \
+     for (int i = 0; i < (ELEMS); i++) {                                   \
+         ETYPE e1 = (ETYPE)((rs1 >> (i * (IBITS))) & (IMASK));             \
+-        WTYPE res = (WTYPE)e1 * ((WTYPE)1 << shamt);                      \
++        uint64_t res = (uint64_t)e1 << shamt;                             \
+         rd |= ((uint64_t)(OTYPE)res) << (i * (OBITS));                    \
+     }                                                                     \
+     return rd;                                                            \
+@@ -3280,13 +3281,13 @@ GEN_PSIMD_WIDEN_BINOP(pwsubu_b, uint8_t, uint16_t, uint16_t,
+ GEN_PSIMD_WIDEN_BINOP_ACC(pwsubau_b, uint8_t, uint16_t, uint16_t,
+                           4, 8, 16, 0xFF, 0xFFFF, PSIMD_COMB_SUB)
+ 
+-GEN_PSIMD_WIDEN_SHIFT(pwslli_b, uint8_t, uint16_t, uint16_t,
++GEN_PSIMD_WIDEN_SHIFT(pwslli_b, uint8_t, uint16_t,
+                       4, 8, 16, 0xFF, 0x0F)
+-GEN_PSIMD_WIDEN_SHIFT(pwsll_bs, uint8_t, uint16_t, uint16_t,
++GEN_PSIMD_WIDEN_SHIFT(pwsll_bs, uint8_t, uint16_t,
+                       4, 8, 16, 0xFF, 0x1F)
+-GEN_PSIMD_WIDEN_SHIFT(pwslai_b, int8_t, int16_t, uint16_t,
++GEN_PSIMD_WIDEN_SHIFT(pwslai_b, int8_t, uint16_t,
+                       4, 8, 16, 0xFF, 0x0F)
+-GEN_PSIMD_WIDEN_SHIFT(pwsla_bs, int8_t, int16_t, uint16_t,
++GEN_PSIMD_WIDEN_SHIFT(pwsla_bs, int8_t, uint16_t,
+                       4, 8, 16, 0xFF, 0x1F)
+ 
+ GEN_PSIMD_WIDEN_BINOP(pwadd_h, int16_t, int32_t, uint32_t,
+@@ -3310,13 +3311,13 @@ GEN_PSIMD_WIDEN_BINOP_ACC(pwsubau_h, uint16_t, uint32_t, uint32_t,
+                           2, 16, 32, 0xFFFF, 0xFFFFFFFFULL,
+                           PSIMD_COMB_SUB)
+ 
+-GEN_PSIMD_WIDEN_SHIFT(pwslli_h, uint16_t, uint32_t, uint32_t,
++GEN_PSIMD_WIDEN_SHIFT(pwslli_h, uint16_t, uint32_t,
+                       2, 16, 32, 0xFFFF, 0x1F)
+-GEN_PSIMD_WIDEN_SHIFT(pwsll_hs, uint16_t, uint32_t, uint32_t,
++GEN_PSIMD_WIDEN_SHIFT(pwsll_hs, uint16_t, uint32_t,
+                       2, 16, 32, 0xFFFF, 0x1F)
+-GEN_PSIMD_WIDEN_SHIFT(pwslai_h, int16_t, int32_t, uint32_t,
++GEN_PSIMD_WIDEN_SHIFT(pwslai_h, int16_t, uint32_t,
+                       2, 16, 32, 0xFFFF, 0x1F)
+-GEN_PSIMD_WIDEN_SHIFT(pwsla_hs, int16_t, int32_t, uint32_t,
++GEN_PSIMD_WIDEN_SHIFT(pwsla_hs, int16_t, uint32_t,
+                       2, 16, 32, 0xFFFF, 0x1F)
+ 
+ GEN_PSIMD_WIDEN_BINOP(wadd, int32_t, int64_t, uint64_t,
+@@ -3340,13 +3341,13 @@ GEN_PSIMD_WIDEN_BINOP_ACC(wsubau, uint32_t, uint64_t, uint64_t,
+                           1, 32, 64, 0xFFFFFFFF, 0xFFFFFFFFFFFFFFFFULL,
+                           PSIMD_COMB_SUB)
+ 
+-GEN_PSIMD_WIDEN_SHIFT(wslli, uint32_t, uint64_t, uint64_t,
++GEN_PSIMD_WIDEN_SHIFT(wslli, uint32_t, uint64_t,
+                       1, 32, 64, 0xFFFFFFFF, 0x3F)
+-GEN_PSIMD_WIDEN_SHIFT(wsll, uint32_t, uint64_t, uint64_t,
++GEN_PSIMD_WIDEN_SHIFT(wsll, uint32_t, uint64_t,
+                       1, 32, 64, 0xFFFFFFFF, 0x3F)
+-GEN_PSIMD_WIDEN_SHIFT(wslai, int32_t, int64_t, uint64_t,
++GEN_PSIMD_WIDEN_SHIFT(wslai, int32_t, uint64_t,
+                       1, 32, 64, 0xFFFFFFFF, 0x3F)
+-GEN_PSIMD_WIDEN_SHIFT(wsla, int32_t, int64_t, uint64_t,
++GEN_PSIMD_WIDEN_SHIFT(wsla, int32_t, uint64_t,
+                       1, 32, 64, 0xFFFFFFFF, 0x3F)
+ 
+ GEN_PSIMD_DW_ZIP(wzip8p, EXTRACT8, 4, 16, 8)

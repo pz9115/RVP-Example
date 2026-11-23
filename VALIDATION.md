@@ -1,6 +1,8 @@
 # Validation
 
-Revalidated on 2026-11-09 with the included x86_64 Linux binaries.
+The image and DSP matrices were rerun on 2026-11-23 with the included
+x86_64 Linux binaries and the v4 P emulators. Both slide decks' chart
+data matched the new results without changes.
 Host: Ubuntu 24.04.2, glibc 2.39, WSL2. Components: GCC 16.1.0,
 Binutils 2.47, glibc 2.43 and QEMU 11.1.50, with P draft 0.6 support.
 

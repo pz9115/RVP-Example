@@ -16,6 +16,8 @@
   "scope": "C/static Linux demo; no C++, shared libgcc or thread-enabled libgcc",
   "versions": {"gcc": "16.1.0", "binutils": "2.47", "glibc": "2.43", "qemu": "11.1.50", "linux_uapi_headers": "6.16.0"},
   "qemu_configuration": "P-enabled RV32 and RV64 Linux-user, debug-stripped",
+  "qemu_p_series": "v4 (2026-11-19)",
+  "qemu_backports": ["patches/qemu-rv32-widen-shift.patch"],
   "build_recipe": "scripts/build-toolchain.sh",
   "hardware_performance_measured": false
 }

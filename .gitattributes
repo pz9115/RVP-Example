@@ -3,3 +3,4 @@
 /toolchain-rv32/** -text -whitespace linguist-vendored
 /qemu/** -text -whitespace linguist-vendored
 /patches/*.patch whitespace=-space-before-tab
+/patches/qemu-rv32-widen-shift.patch whitespace=-blank-at-eol,-space-before-tab

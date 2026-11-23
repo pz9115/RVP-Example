@@ -44,12 +44,22 @@ Use fresh build directories and intentionally selected installation paths:
 ```bash
 XLEN=32 bash scripts/build-toolchain.sh
 XLEN=64 bash scripts/build-toolchain.sh
-bash scripts/build-qemu.sh
 ```
 
 RV32 installs to `toolchain-rv32/`: RV32IMAC, ILP32, no floating-point
 extensions. RV64 installs to `toolchain/`: RV64GC, LP64D. Each includes a
 matching libgcc and glibc sysroot. Do not mix RV32 ILP32 and ILP32D libraries.
+
+The bundled emulators use the [November 19 P v4 series](https://lists.nongnu.org/archive/html/qemu-riscv/2026-11/msg00671.html)
+and a local fix for RV32 widening left shifts. To rebuild from a checkout
+with v4 applied, run these commands from the example repository. Skip the
+`git apply` step if that checkout already contains the widening fix.
+
+```bash
+export QEMU_SOURCE=/path/to/qemu-with-p-v4
+git -C "$QEMU_SOURCE" apply "$PWD/patches/qemu-rv32-widen-shift.patch"
+bash scripts/build-qemu.sh
+```
 
 QEMU builds both RV32 and RV64 Linux-user emulators. The scripts use two jobs
 and a 3 GiB per-process address-space limit. Set `JOBS=1` on constrained hosts.

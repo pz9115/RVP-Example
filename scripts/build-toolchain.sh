@@ -79,24 +79,22 @@ cd "$build_root/gcc"
 make -j"$jobs" inhibit-libc=true all-gcc
 make inhibit-libc=true install-gcc
 
-# Newer GCC sources already provide the result-type name.  Backport just
-# this inline spelling when installing the older demo toolchain.
+# Check the installed public API, not the GCC version. Newer source trees
+# may already provide these interfaces. Never patch the source checkout.
 cc="$prefix/bin/$target-gcc"
-q15_api_works () {
-  "$cc" -ffreestanding -march="rv${xlen}gcp0p6" -mabi="$abi" \
-    -Werror -O2 -c -x c -o /dev/null - <<'EOF'
-#include <riscv_packed_simd.h>
-int64_t dot (int64_t sum, int16x4_t a, int16x4_t b)
-{
-  return __riscv_pm4adda_i64 (sum, a, b);
+ensure_header_api () {
+  local name=$1 inc
+  local -a probe=("$cc" -std=gnu11 -ffreestanding -march="rv${xlen}gcp0p6"
+                  -mabi="$abi" -Werror -O2 -c -o /dev/null "$bundle/scripts/tests/$name.c")
+  if ! "${probe[@]}" >/dev/null 2>&1; then
+    inc=$("$cc" -print-file-name=include)
+    local -a fix=(patch --batch --forward --fuzz=0 -d "$inc" -p1 -i "$bundle/patches/$name.patch")
+    "${fix[@]}" --dry-run
+    "${fix[@]}"
+    "${probe[@]}"
+  fi
 }
-EOF
-}
-if ! q15_api_works >/dev/null 2>&1; then
-  inc=$("$cc" -print-file-name=include)
-  patch --batch --forward --fuzz=0 -d "$inc" -p1 < "$bundle/patches/q15-dot-api.patch"
-  q15_api_works
-fi
+ensure_header_api packed-result-types
 make -j"$jobs" inhibit-libc=true all-target-libgcc
 make inhibit-libc=true install-target-libgcc
 

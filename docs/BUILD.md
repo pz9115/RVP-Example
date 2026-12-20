@@ -27,10 +27,14 @@ source copy under the build directory. Original sources are not modified.
 An already-applied fix is accepted; an unexpected pattern stops the build.
 The standalone carry regression and large-image SAD test cover this fix.
 
-The bundled headers expose the current Q15 dot-product name,
-`__riscv_pm4adda_i64`. When rebuilding from the older GCC sources, the
-recipe adds that spelling to the installed header using `patches/q15-dot-api.patch`.
-The underlying multiply-accumulate instruction is unchanged.
+Both bundled GCC headers use result-type names for packed absolute values,
+absolute differences and horizontal products, including the Q15 dot product.
+This backports the public API from [ruyisdk/riscv-gcc 72f345935b2d](https://github.com/ruyisdk/riscv-gcc/commit/72f345935b2d3831421c1319e3d029206ce67cc4)
+without changing the compiler's internal builtins. For example,
+`__riscv_pm2add_i32x2` takes two `int16x4_t` operands; the form taking two
+`int32x2_t` operands and returning `int64_t` is `__riscv_pm2add_i64`.
+The build probes the installed header and applies `patches/packed-result-types.patch`
+only if necessary. It repeats the type checks after patching.
 
 ## Build
 

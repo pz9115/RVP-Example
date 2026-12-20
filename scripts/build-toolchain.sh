@@ -95,6 +95,7 @@ ensure_header_api () {
   fi
 }
 ensure_header_api packed-result-types
+ensure_header_api packed-loads-const
 make -j"$jobs" inhibit-libc=true all-target-libgcc
 make inhibit-libc=true install-target-libgcc
 

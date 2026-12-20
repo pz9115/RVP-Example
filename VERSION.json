@@ -3,8 +3,9 @@
   "repository": "https://github.com/pz9115/RVP-Example",
   "date": "2026-12-20",
   "purpose": "RV32 and RV64 P image block matching, Q15 dot product and FIR",
-  "demo_header_backport": "patches/packed-result-types.patch",
-  "gcc_intrinsic_api_commit": "72f345935b2d3831421c1319e3d029206ce67cc4",
+  "demo_header_backports": ["patches/packed-result-types.patch", "patches/packed-loads-const.patch"],
+  "gcc_result_type_commit": "72f345935b2d3831421c1319e3d029206ce67cc4",
+  "intrinsics_spec_commit": "ee52f92b0ebd2c3b6d1f2347ae672d4c68659a37",
   "host_build": {"architecture": "x86_64", "os": "Ubuntu 24.04.2 LTS", "glibc": "2.39"},
   "targets": {
     "rv32": {"target": "riscv32-unknown-linux-gnu", "abi": "ilp32",

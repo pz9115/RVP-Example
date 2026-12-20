@@ -9,6 +9,19 @@ Binutils 2.47, glibc 2.43 and QEMU 11.1.50, with P draft 0.6 support.
 Measurements cover executed guest instructions, kernel text bytes and static
 frames. QEMU elapsed times are diagnostic; hardware timing has not been measured.
 
+## Intrinsic API (2026-12-20)
+
+The bundled draft matches `riscv/riscv-p-spec` at `ee52f92b0ebd`. The
+[API check](docs/BUILD.md#keep-the-intrinsic-api-in-sync) passes 971 tests
+on RV32 (20 RV64-only tests skipped) and 991 on RV64, with warnings as
+errors. These are compile-only tests, not ISA conformance results.
+
+For `__riscv_pm2add_i32x2` and `__riscv_pm2sub_x_i32x2`, disassembly
+shows two instances of `pm2add.h` or `pm2sub.hx` on RV32 and one on RV64.
+Both results matched a scalar reference for 49 input pairs on each QEMU.
+Replaying the header patches on the original GCC header reproduced both
+installed headers byte for byte.
+
 ## Image SAD matrix and correctness
 
 All **12 configurations** pass: RV32/RV64 × hardware/strict alignment ×

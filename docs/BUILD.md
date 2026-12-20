@@ -36,6 +36,28 @@ without changing the compiler's internal builtins. For example,
 The build probes the installed header and applies `patches/packed-result-types.patch`
 only if necessary. It repeats the type checks after patching.
 
+Packed loads also accept pointers to read-only data. The independent
+`patches/packed-loads-const.patch` covers GCC snapshots that predate this
+change; stores still require writable memory. To check this patch against
+a GCC source tree, run `git apply --check --directory=gcc/config/riscv`
+with the absolute path to the patch from the GCC repository root.
+
+## Keep the intrinsic API in sync
+
+When updating GCC or the P draft, update both installed headers, the
+rebuild patches, the copy of `P-ext-intrinsics.adoc` and the source
+revisions in `VERSION.json` together. Use a trusted riscv-p-spec checkout
+at the intended revision, including its `intrinsic-utils` directory:
+
+```bash
+python3 scripts/check-intrinsics.py /path/to/riscv-p-spec
+```
+
+This checks that the draft matches the checkout and both toolchains ship
+the same header. It then compiles the type probes and runs the draft's
+compile-only API tests for RV32 and RV64. Run the application acceptance
+matrices below to test generated code under QEMU.
+
 ## Build
 
 Host tools: GCC/G++, Make, patch, flex, bison, texinfo, gawk, Python, Ninja and

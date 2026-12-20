@@ -1,0 +1,10 @@
+--- a/riscv_packed_simd.h
++++ b/riscv_packed_simd.h
+@@ -207,6 +207,6 @@
+ #define RVP_LOAD(name, vector_type, element_type, memory_type)              \
+-RVP_OP_ATTRS vector_type __riscv_##name (element_type *__p)                 \
++RVP_OP_ATTRS vector_type __riscv_##name (const element_type *__p)           \
+   {                                                                        \
+     union                                                                  \
+     {                                                                      \
+       vector_type __vector;                                                \

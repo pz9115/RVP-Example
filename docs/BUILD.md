@@ -19,7 +19,7 @@ sources/
 ```
 
 Sources are local dependencies, not tracked in this example repository.
-Both bundled compilers use [ruyisdk/riscv-gcc f71bfd58ec8](https://github.com/ruyisdk/riscv-gcc/commit/f71bfd58ec86e8b5c46943e23dde748571d4f3c4)
+Both bundled compilers use [ruyisdk/riscv-gcc 8a7bffb57a8](https://github.com/ruyisdk/riscv-gcc/commit/8a7bffb57a885832e54266ab50d61fd07ea33cb5)
 from `p-rebase`. See `VERSION.json` for the exact revisions. To reuse the other
 sources with a separate GCC checkout, set `GCC_SOURCE` before building:
 
@@ -41,11 +41,9 @@ These names are part of the pinned GCC revision. For example,
 The build uses `patches/packed-result-types.patch` only for older headers
 that fail the result-type checks.
 
-The only header patch needed for the pinned revision is
-`patches/packed-loads-const.patch`. Packed loads accept pointers to read-only
-data; stores still require writable memory. To check this patch against
-a GCC source tree, run `git apply --check --directory=gcc/config/riscv`
-with the absolute path to the patch from the GCC repository root.
+The pinned revision needs no header patches. Packed loads accept pointers to
+read-only data; stores still require writable memory. The build checks this
+load API and stops if the selected GCC header does not support it.
 
 ## Keep the intrinsic API in sync
 

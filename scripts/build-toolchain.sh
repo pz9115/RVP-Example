@@ -86,23 +86,24 @@ cd "$build_root/gcc"
 make -j"$jobs" inhibit-libc=true all-gcc
 make inhibit-libc=true install-gcc
 
-# Check the installed public API, not the GCC version. Newer source trees
-# may already provide these interfaces. Never patch the source checkout.
+# Probe the installed header without modifying the source checkout.
 cc="$prefix/bin/$target-gcc"
-ensure_header_api () {
-  local name=$1 inc
-  local -a probe=("$cc" -std=gnu11 -ffreestanding -march="rv${xlen}gcp0p6"
-                  -mabi="$abi" -Werror -O2 -c -o /dev/null "$bundle/scripts/tests/$name.c")
-  if ! "${probe[@]}" >/dev/null 2>&1; then
-    inc=$("$cc" -print-file-name=include)
-    local -a fix=(patch --batch --forward --fuzz=0 -d "$inc" -p1 -i "$bundle/patches/$name.patch")
-    "${fix[@]}" --dry-run
-    "${fix[@]}"
-    "${probe[@]}"
-  fi
+check_header_api () {
+  "$cc" -std=gnu11 -ffreestanding -march="rv${xlen}gcp0p6" -mabi="$abi" \
+    -Werror -O2 -c -o /dev/null "$bundle/scripts/tests/$1.c"
 }
-ensure_header_api packed-result-types
-ensure_header_api packed-loads-const
+if ! check_header_api packed-loads-const; then
+  echo 'Packed loads must accept const inputs. Point GCC_SOURCE at the checkout listed in VERSION.json.' >&2
+  exit 1
+fi
+if ! check_header_api packed-result-types >/dev/null 2>&1; then
+  inc=$("$cc" -print-file-name=include)
+  header_patch=(patch --batch --forward --fuzz=0 -d "$inc" -p1
+                -i "$bundle/patches/packed-result-types.patch")
+  "${header_patch[@]}" --dry-run
+  "${header_patch[@]}"
+  check_header_api packed-result-types
+fi
 make -j"$jobs" inhibit-libc=true all-target-libgcc
 make inhibit-libc=true install-target-libgcc
 

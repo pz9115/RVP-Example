@@ -4,8 +4,8 @@
   "date": "2026-12-21",
   "purpose": "RV32 and RV64 P image block matching, Q15 dot product and FIR",
   "gcc_repository": "https://github.com/ruyisdk/riscv-gcc",
-  "gcc_commit": "f71bfd58ec86e8b5c46943e23dde748571d4f3c4",
-  "demo_header_backports": ["patches/packed-loads-const.patch"],
+  "gcc_commit": "8a7bffb57a885832e54266ab50d61fd07ea33cb5",
+  "demo_header_backports": [],
   "intrinsics_spec_commit": "ee52f92b0ebd2c3b6d1f2347ae672d4c68659a37",
   "host_build": {"architecture": "x86_64", "os": "Ubuntu 24.04.2 LTS", "glibc": "2.39"},
   "targets": {

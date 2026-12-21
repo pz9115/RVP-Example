@@ -1,5 +1,5 @@
 /* Generated automatically by the program 'build/genpreds'
-   from the machine description file '/tmp/rvp-sync-f71bfd58-CAxJzeD7/src/gcc/config/riscv/riscv.md'.  */
+   from the machine description file '/tmp/rvp-gcc-sync-8a7bff-XVMU28kL/src/gcc/config/riscv/riscv.md'.  */
 
 #ifndef GCC_TM_PREDS_H
 #define GCC_TM_PREDS_H

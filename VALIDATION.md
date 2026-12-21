@@ -1,7 +1,7 @@
 # Validation
 
 The image and DSP matrices were rerun on 2026-12-21 with the bundled
-[GCC revision f71bfd58ec8](https://github.com/ruyisdk/riscv-gcc/commit/f71bfd58ec86e8b5c46943e23dde748571d4f3c4)
+[GCC revision 8a7bffb57a8](https://github.com/ruyisdk/riscv-gcc/commit/8a7bffb57a885832e54266ab50d61fd07ea33cb5)
 and the v4 P emulators. Both RV32 slide decks use the updated measurements.
 Host: Ubuntu 24.04.2, glibc 2.39, WSL2. Components: GCC 16.1.0,
 Binutils 2.47, glibc 2.43 and QEMU 11.1.50, with P draft 0.6 support.
@@ -19,8 +19,8 @@ errors. These are compile-only tests, not ISA conformance results.
 For `__riscv_pm2add_i32x2` and `__riscv_pm2sub_x_i32x2`, disassembly
 shows two instances of `pm2add.h` or `pm2sub.hx` on RV32 and one on RV64.
 Both results matched a scalar reference for 49 input pairs on each QEMU,
-with and without LTO. The two installed headers are identical to the pinned
-GCC header with only `patches/packed-loads-const.patch` applied.
+with and without LTO. Both installed headers are byte-for-byte identical
+to the pinned GCC header, including the const-qualified packed loads.
 
 The RV32 compiler passes the GCC cases `extend-pair-rv32.c`,
 `remat-pair-rv32.c` and `mulh-late-rv32.c`. On both targets the

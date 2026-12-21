@@ -30,12 +30,12 @@
       "counts": {
         "dot/scalar/aligned": 12295,
         "dot/scalar/unaligned": 12295,
-        "dot/p/aligned": 3597,
-        "dot/p/unaligned": 3597,
+        "dot/p/aligned": 3596,
+        "dot/p/unaligned": 3596,
         "fir/scalar/aligned": 27985,
         "fir/scalar/unaligned": 27985,
-        "fir/p/aligned": 8536,
-        "fir/p/unaligned": 8536
+        "fir/p/aligned": 8472,
+        "fir/p/unaligned": 8472
       },
       "kernel_footprint": {
         "q15_dot_scalar": {

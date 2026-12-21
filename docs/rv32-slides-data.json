@@ -16,12 +16,12 @@
       "guest_instructions": {
         "scalar_aligned": 2955,
         "scalar_unaligned": 2955,
-        "p_aligned": 717,
-        "p_unaligned": 717
+        "p_aligned": 654,
+        "p_unaligned": 654
       },
       "kernel_text_bytes": {
         "scalar": 108,
-        "p": 204
+        "p": 216
       },
       "static_frame_bytes": {
         "scalar": 0,
@@ -46,12 +46,12 @@
       "guest_instructions": {
         "scalar_aligned": 2955,
         "scalar_unaligned": 2955,
-        "p_aligned": 717,
-        "p_unaligned": 717
+        "p_aligned": 654,
+        "p_unaligned": 654
       },
       "kernel_text_bytes": {
         "scalar": 108,
-        "p": 204
+        "p": 216
       },
       "static_frame_bytes": {
         "scalar": 0,
@@ -76,8 +76,8 @@
       "guest_instructions": {
         "scalar_aligned": 3334,
         "scalar_unaligned": 3334,
-        "p_aligned": 845,
-        "p_unaligned": 845
+        "p_aligned": 828,
+        "p_unaligned": 828
       },
       "kernel_text_bytes": {
         "scalar": 102,
@@ -106,12 +106,12 @@
       "guest_instructions": {
         "scalar_aligned": 2955,
         "scalar_unaligned": 2955,
-        "p_aligned": 850,
-        "p_unaligned": 1954
+        "p_aligned": 744,
+        "p_unaligned": 1896
       },
       "kernel_text_bytes": {
         "scalar": 108,
-        "p": 400
+        "p": 412
       },
       "static_frame_bytes": {
         "scalar": 0,
@@ -136,12 +136,12 @@
       "guest_instructions": {
         "scalar_aligned": 2955,
         "scalar_unaligned": 2955,
-        "p_aligned": 850,
-        "p_unaligned": 1954
+        "p_aligned": 744,
+        "p_unaligned": 1896
       },
       "kernel_text_bytes": {
         "scalar": 108,
-        "p": 400
+        "p": 412
       },
       "static_frame_bytes": {
         "scalar": 0,
@@ -166,12 +166,12 @@
       "guest_instructions": {
         "scalar_aligned": 3334,
         "scalar_unaligned": 3334,
-        "p_aligned": 879,
-        "p_unaligned": 1999
+        "p_aligned": 798,
+        "p_unaligned": 1998
       },
       "kernel_text_bytes": {
         "scalar": 102,
-        "p": 296
+        "p": 294
       },
       "static_frame_bytes": {
         "scalar": 16,

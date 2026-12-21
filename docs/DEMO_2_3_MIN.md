@@ -37,9 +37,9 @@ coefficient order and rounding rule in scalar C and the intrinsic version.
 
 ## 4. Show the measured instruction reduction
 
-"The RV32 image kernel goes from 2,955 to 717 instructions. For a 1,024-term
-dot product, the count falls from 12,295 to 3,597. A 32-tap FIR producing
-64 outputs goes from 27,985 to 8,536."
+"The RV32 image kernel goes from 2,955 to 654 instructions. For a 1,024-term
+dot product, the count falls from 12,295 to 3,596. A 32-tap FIR producing
+64 outputs goes from 27,985 to 8,472."
 
 Use the labeled bars. The implementation also includes tests for sample
 tails, coefficient order and streaming history.

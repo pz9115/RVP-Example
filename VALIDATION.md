@@ -1,15 +1,15 @@
 # Validation
 
-The image and DSP matrices were rerun on 2026-11-23 with the included
-x86_64 Linux binaries and the v4 P emulators. Both slide decks' chart
-data matched the new results without changes.
+The image and DSP matrices were rerun on 2026-12-21 with the bundled
+[GCC revision f71bfd58ec8](https://github.com/ruyisdk/riscv-gcc/commit/f71bfd58ec86e8b5c46943e23dde748571d4f3c4)
+and the v4 P emulators. Both RV32 slide decks use the updated measurements.
 Host: Ubuntu 24.04.2, glibc 2.39, WSL2. Components: GCC 16.1.0,
 Binutils 2.47, glibc 2.43 and QEMU 11.1.50, with P draft 0.6 support.
 
 Measurements cover executed guest instructions, kernel text bytes and static
 frames. QEMU elapsed times are diagnostic; hardware timing has not been measured.
 
-## Intrinsic API (2026-12-20)
+## Intrinsic API and compiler checks (2026-12-21)
 
 The bundled draft matches `riscv/riscv-p-spec` at `ee52f92b0ebd`. The
 [API check](docs/BUILD.md#keep-the-intrinsic-api-in-sync) passes 971 tests
@@ -18,9 +18,19 @@ errors. These are compile-only tests, not ISA conformance results.
 
 For `__riscv_pm2add_i32x2` and `__riscv_pm2sub_x_i32x2`, disassembly
 shows two instances of `pm2add.h` or `pm2sub.hx` on RV32 and one on RV64.
-Both results matched a scalar reference for 49 input pairs on each QEMU.
-Replaying the header patches on the original GCC header reproduced both
-installed headers byte for byte.
+Both results matched a scalar reference for 49 input pairs on each QEMU,
+with and without LTO. The two installed headers are identical to the pinned
+GCC header with only `patches/packed-loads-const.patch` applied.
+
+The RV32 compiler passes the GCC cases `extend-pair-rv32.c`,
+`remat-pair-rv32.c` and `mulh-late-rv32.c`. On both targets the
+`packed-sad-const.c` test retains four SAD calls in the optimized tree
+and emits four `pabdsumu.b` instructions.
+
+Of the GCC P runtime tests, 43 passed on RV32 ILP32 and 53 on RV64 LP64D.
+One additional RV32 test, `packed-sad-zero-rtl-run.c`, hard-codes the
+floating-point register `fa0` in its RTL. It passed separately with
+RV32GCP/ILP32D and a libc-free entry point, not the soft-float demo ABI.
 
 ## Image SAD matrix and correctness
 
@@ -35,11 +45,10 @@ O2/O3/Os. Each configuration passes:
 - The image oracle rejects a corrupted input.
 
 RV32 additionally passes seven 64-bit addition carry/high-word/wrap cases
-per build. The bundled RV32 compiler includes `patches/rv32-wide-add.patch`:
-an older backend incorrectly selected a 32-bit ADD for a 64-bit sum.
-The fix is applied only to a private compiler source copy.
+per build. The pinned GCC revision includes the RV32 wide-add fix; no
+additional backend patch is needed.
 
-All RV32 runs disable F, D, V and Zfa in QEMU. The runtime uses RV32IMAC/ILP32;
+RV32 demo runs disable F, D, V and Zfa in QEMU. The runtime uses RV32IMAC/ILP32;
 the kernels need RV32IMC, Zba/Zbb and, for the intrinsic variant, P.
 RV64 retains its RV64GC/LP64D runtime. Neither kernel uses FP or RVV instructions.
 
@@ -51,10 +60,10 @@ Both kernels use `-mtune=size`, without LTO or automatic vectorization.
 
 | Target | Policy | Optimization | Scalar, either layout | P aligned | P unaligned |
 | --- | --- | --- | ---: | ---: | ---: |
-| RV32 | Hardware | O2 / O3 | 2,955 | 717 | 717 |
-| RV32 | Hardware | Os | 3,334 | 845 | 845 |
-| RV32 | Strict | O2 / O3 | 2,955 | 850 | 1,954 |
-| RV32 | Strict | Os | 3,334 | 879 | 1,999 |
+| RV32 | Hardware | O2 / O3 | 2,955 | 654 | 654 |
+| RV32 | Hardware | Os | 3,334 | 828 | 828 |
+| RV32 | Strict | O2 / O3 | 2,955 | 744 | 1,896 |
+| RV32 | Strict | Os | 3,334 | 798 | 1,998 |
 | RV64 | Hardware | O2 / O3 | 2,189 | 438 | 438 |
 | RV64 | Hardware | Os | 2,552 | 503 | 503 |
 | RV64 | Strict | O2 / O3 | 2,189 | 565 | 1,877 |
@@ -69,10 +78,10 @@ O2 and O3 give the same sizes and frames in this example.
 
 | Target | Policy | Optimization | Scalar / P text bytes | Scalar / P static frame bytes |
 | --- | --- | --- | ---: | ---: |
-| RV32 | Hardware | O2 / O3 | 108 / 204 | 0 / 32 |
+| RV32 | Hardware | O2 / O3 | 108 / 216 | 0 / 32 |
 | RV32 | Hardware | Os | 102 / 132 | 16 / 16 |
-| RV32 | Strict | O2 / O3 | 108 / 400 | 0 / 48 |
-| RV32 | Strict | Os | 102 / 296 | 16 / 16 |
+| RV32 | Strict | O2 / O3 | 108 / 412 | 0 / 48 |
+| RV32 | Strict | Os | 102 / 294 | 16 / 16 |
 | RV64 | Hardware | O2 / O3 | 98 / 178 | 16 / 32 |
 | RV64 | Hardware | Os | 92 / 114 | 16 / 0 |
 | RV64 | Strict | O2 / O3 | 98 / 470 | 16 / 96 |
@@ -92,9 +101,9 @@ run checks **1,602 cases**: widths 0–24, all input offsets 0–7 and empty ima
 
 ## Tools and tutorial
 
-- A fresh RV32 GCC/Binutils/libgcc/glibc toolchain and both QEMU user emulators
-  build successfully.
-- The RV32 toolchain passes relocated-prefix tests in an empty environment,
+- GCC and libgcc were rebuilt for both targets, retaining the existing
+  Binutils, glibc sysroots and QEMU user emulators.
+- Both toolchains pass relocated-prefix tests in an empty environment,
   with compiler helpers, target headers and target libraries resolving locally.
 - The notebook's code cells pass headlessly for both architectures and both
   alignment policies; its saved image preview is from RV32 hardware mode.
@@ -144,12 +153,12 @@ windows.
 
 | Target | Policy | Optimization | Dot instructions | FIR instructions |
 | --- | --- | --- | ---: | ---: |
-| RV32 | Hardware | O2 | 12,295 / 3,597 / 3,597 | 27,985 / 8,599 / 8,599 |
-| RV32 | Hardware | O3 | 12,295 / 3,597 / 3,597 | 27,985 / 8,536 / 8,536 |
-| RV32 | Hardware | Os | 14,344 / 4,618 / 4,618 | 28,393 / 11,005 / 11,005 |
-| RV32 | Strict | O2 | 12,295 / 3,600 / 12,822 | 27,985 / 18,019 / 27,235 |
-| RV32 | Strict | O3 | 12,295 / 3,600 / 12,822 | 27,985 / 17,956 / 27,172 |
-| RV32 | Strict | Os | 14,344 / 4,620 / 13,326 | 28,393 / 19,837 / 28,605 |
+| RV32 | Hardware | O2 | 12,295 / 3,596 / 3,596 | 27,985 / 8,535 / 8,535 |
+| RV32 | Hardware | O3 | 12,295 / 3,596 / 3,596 | 27,985 / 8,472 / 8,472 |
+| RV32 | Hardware | Os | 14,344 / 4,617 / 4,617 | 28,393 / 10,941 / 10,941 |
+| RV32 | Strict | O2 | 12,295 / 3,599 / 12,821 | 27,985 / 17,955 / 27,171 |
+| RV32 | Strict | O3 | 12,295 / 3,599 / 12,821 | 27,985 / 17,892 / 27,108 |
+| RV32 | Strict | Os | 14,344 / 4,619 / 13,325 | 28,393 / 19,773 / 28,541 |
 | RV64 | Hardware | O2 | 7,173 / 1,804 / 1,804 | 17,259 / 4,688 / 4,688 |
 | RV64 | Hardware | O3 | 7,173 / 1,804 / 1,804 | 17,259 / 4,625 / 4,625 |
 | RV64 | Hardware | Os | 9,222 / 2,313 / 2,313 | 17,509 / 5,864 / 5,864 |

@@ -7,15 +7,15 @@
 <rect x="120" y="165" width="315.0" height="34" fill="#486d91"/>
 <text x="443.0" y="189" font-family="sans-serif" font-size="17" fill="#18334d">12,295</text>
 <text x="55" y="249" font-family="sans-serif" font-size="17" fill="#18334d">P</text>
-<rect x="120" y="225" width="92.2" height="34" fill="#ed8335"/>
-<text x="220.15575437169582" y="249" font-family="sans-serif" font-size="17" fill="#18334d">3,597</text>
+<rect x="120" y="225" width="92.1" height="34" fill="#ed8335"/>
+<text x="220.13013420089467" y="249" font-family="sans-serif" font-size="17" fill="#18334d">3,596</text>
 <text x="585" y="135" font-family="sans-serif" font-size="22" fill="#18334d">FIR: 32 taps, 64 outputs</text>
 <text x="585" y="189" font-family="sans-serif" font-size="17" fill="#18334d">Scalar</text>
 <rect x="650" y="165" width="315.0" height="34" fill="#486d91"/>
 <text x="973.0" y="189" font-family="sans-serif" font-size="17" fill="#18334d">27,985</text>
 <text x="585" y="249" font-family="sans-serif" font-size="17" fill="#18334d">P</text>
-<rect x="650" y="225" width="96.1" height="34" fill="#ed8335"/>
-<text x="754.0814722172593" y="249" font-family="sans-serif" font-size="17" fill="#18334d">8,536</text>
+<rect x="650" y="225" width="95.4" height="34" fill="#ed8335"/>
+<text x="753.3610862962302" y="249" font-family="sans-serif" font-size="17" fill="#18334d">8,472</text>
 <text x="40" y="325" font-family="sans-serif" font-size="17" fill="#18334d">Executed guest instructions, including kernel entry and return.</text>
 <text x="40" y="375" font-family="sans-serif" font-size="23" fill="#18334d">FIR signal: input and verified Q15 output</text>
 <path d="M80,700.0 L1045,700.0" stroke="#d5dde6"/>

@@ -10,7 +10,7 @@ BASEVER, DATESTAMP, DEVPHASE, and REVISION are defined by the
 Makefile.  */
 
 #define version_string "16.1.0"
-#define pkgversion_string "(RVP-NA-P0.6-g7b6daf6d685) "
+#define pkgversion_string "(RVP-Example-P0.6-gf71bfd58ec8) "
 
 /* This is the location of the online document giving instructions for
 reporting bugs.  If you distribute a modified version of GCC,

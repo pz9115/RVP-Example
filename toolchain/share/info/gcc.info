@@ -63,7 +63,7 @@ Introduction
 
 This manual documents how to use the GNU compilers, as well as their
 features and incompatibilities, and how to report bugs.  It corresponds
-to the compilers (RVP-NA-P0.6-g7b6daf6d685) version 16.1.0.  The
+to the compilers (RVP-Example-P0.6-gf71bfd58ec8) version 16.1.0.  The
 internals of the GNU compilers, including how to port them to new
 targets and some information about how to write front ends for new
 languages, are documented in a separate manual.  *Note Introduction:
@@ -82047,538 +82047,538 @@ A.3 Concept and Symbol Index
 
 Tag Table:
 Node: Top2240
-Node: G++ and GCC4254
-Node: Standards6330
-Node: Invoking GCC22771
-Node: Option Summary28115
-Node: Overall Options94435
-Node: Invoking G++124008
-Node: C Dialect Options125729
-Ref: char type signedness143441
-Node: C++ Dialect Options146938
-Node: Objective-C and Objective-C++ Dialect Options231924
-Node: OpenMP and OpenACC Options244106
-Node: Diagnostic Message Formatting Options248994
-Node: Warning Options285066
-Ref: Wtrigraphs418481
-Node: Static Analyzer Options474662
-Node: Debugging Options521453
-Node: Optimize Options544174
-Ref: Type-punning628130
-Node: Instrumentation Options682843
-Node: Preprocessor Options748476
-Ref: dashMF753816
-Ref: fdollars-in-identifiers758845
-Node: Assembler Options772343
-Node: Link Options773104
-Ref: Link Options-Footnote-1791819
-Node: Directory Options792357
-Node: Code Gen Options802738
-Node: Developer Options835349
-Ref: Submodel Options885987
-Node: Target-Specific Options885987
-Node: AArch64 Options887895
-Ref: aarch64-feature-modifiers909536
-Node: Adapteva Epiphany Options920180
-Node: AMD GCN Options927114
-Node: ARC Options931534
-Node: ARM Options950303
-Node: AVR Options998049
-Ref: avr2998993
-Ref: avr25999312
-Ref: avr31000020
-Ref: avr311000160
-Ref: avr351000289
-Ref: avr41000632
-Ref: avr51001212
-Ref: avr511003505
-Ref: avr61003858
-Ref: avrxmega21004082
-Ref: avrxmega31004963
-Ref: avrxmega41007076
-Ref: avrxmega51007633
-Ref: avrxmega61007833
-Ref: avrxmega71008385
-Ref: avrtiny1008591
-Ref: avr11008897
-Ref: eind1019733
-Ref: ramp1024683
-Ref: avr-macros1026276
-Node: Blackfin Options1036174
-Node: C6X Options1044397
-Node: CRIS Options1046291
-Node: C-SKY Options1050449
-Node: Cygwin and MinGW Options1056707
-Node: Darwin Options1061270
-Node: DEC Alpha Options1071850
-Node: eBPF Options1084951
-Node: FR30 Options1088775
-Node: FRV Options1089353
-Node: FT32 Options1095404
-Node: GNU/Linux Options1096242
-Node: H8/300 Options1097824
-Node: HPPA Options1099367
-Node: IA-64 Options1110247
-Node: LM32 Options1118096
-Node: LoongArch Options1118655
-Node: LynxOS Options1133693
-Node: M32C Options1134166
-Node: M32R/D Options1135476
-Node: M680x0 Options1139156
-Node: MCore Options1154795
-Node: MicroBlaze Options1156563
-Node: MIPS Options1159687
-Node: MMIX Options1199812
-Node: MN10300 Options1202734
-Node: Moxie Options1205261
-Node: MSP430 Options1205810
-Node: NDS32 Options1214054
-Node: Nvidia PTX Options1219525
-Node: OpenRISC Options1224234
-Node: PDP-11 Options1227086
-Node: Picolibc Options1228491
-Node: PowerPC Options1231648
-Node: PRU Options1231875
-Node: RISC-V Options1235806
-Node: RL78 Options1277671
-Node: RS/6000 and PowerPC Options1281660
-Node: RX Options1326100
-Node: S/390 and zSeries Options1335173
-Node: SH Options1351541
-Node: Solaris 2 Options1367119
-Node: SPARC Options1368569
-Node: System V Options1385524
-Node: V850 Options1386158
-Node: VAX Options1393683
-Node: Visium Options1394806
-Node: VMS Options1397219
-Node: VxWorks Options1398090
-Node: x86 Options1399646
-Node: x86 Windows Options1494073
-Node: Xstormy16 Options1494287
-Node: Xtensa Options1494592
-Node: zSeries Options1500744
-Node: Environment Variables1500947
-Node: Precompiled Headers1510962
-Node: C++ Modules1517302
-Node: C++ Module Mapper1523706
-Node: C++ Module Preprocessing1528959
-Node: C++ Compiled Module Interface1530847
-Ref: C++ Compiled Module Interface-Footnote-11534267
-Ref: C++ Compiled Module Interface-Footnote-21534356
-Node: C Implementation1534412
-Node: Translation implementation1536187
-Node: Environment implementation1536826
-Node: Identifiers implementation1537399
-Node: Characters implementation1538545
-Node: Integers implementation1542912
-Node: Floating point implementation1545128
-Node: Constant expressions implementation1548835
-Node: Arrays and pointers implementation1549657
-Ref: Arrays and pointers implementation-Footnote-11551159
-Node: Hints implementation1551289
-Node: Structures unions enumerations and bit-fields implementation1552864
-Node: Qualifiers implementation1555326
-Node: Types implementation1557414
-Node: Declarators implementation1558134
-Node: Statements implementation1558476
-Node: Preprocessing directives implementation1558816
-Node: Library functions implementation1561986
-Node: Architecture implementation1562671
-Node: Locale-specific behavior implementation1564442
-Node: C++ Implementation1564747
-Node: Conditionally-supported behavior1566031
-Node: Exception handling1566658
-Node: C Extensions1567072
-Node: Additional Numeric Types1568776
-Node: __int1281569513
-Node: Long Long1570053
-Node: Complex1571602
-Node: Floating Types1576806
-Node: Half-Precision1580534
-Node: Decimal Float1584671
-Node: Fixed-Point1586784
-Node: Aggregate Types1590556
-Node: Variable Length1591704
-Node: Zero Length1594598
-Node: Empty Structures1600547
-Node: Flexible Array Members in Unions1600979
-Node: Flexible Array Members alone in Structures1601436
-Node: Unnamed Fields1601855
-Node: Cast to Union1604169
-Node: Subscripting1605924
-Node: Initializers1606654
-Node: Compound Literals1607154
-Node: Designated Inits1610953
-Node: Named Address Spaces1614932
-Ref: AVR Named Address Spaces1615627
-Ref: Function Attributes1623447
-Ref: Variable Attributes1623447
-Ref: Type Attributes1623447
-Ref: Label Attributes1623447
-Ref: Enumerator Attributes1623447
-Ref: Statement Attributes1623447
-Node: Attributes1623447
-Ref: Common Function Attributes1630231
-Ref: Common Variable Attributes1630231
-Ref: Common Type Attributes1630231
-Node: Common Attributes1630231
-Ref: Target Format Checks1675683
-Ref: Solaris Format Checks1675907
-Ref: Darwin Format Checks1676222
-Ref: Common Attributes-Footnote-11788373
-Node: Target-Specific Attributes1788690
-Ref: AArch64 Function Attributes1789591
-Node: AArch64 Attributes1789591
-Ref: AMD GCN Function Attributes1798850
-Node: AMD GCN Attributes1798850
-Ref: ARC Function Attributes1802042
-Ref: ARC Type Attributes1802042
-Ref: ARC Variable Attributes1802042
-Node: ARC Attributes1802042
-Ref: ARM Function Attributes1805295
-Ref: ARM Type Attributes1805295
-Node: ARM Attributes1805295
-Ref: AVR Function Attributes1811022
-Ref: AVR Variable Attributes1811022
-Node: AVR Attributes1811022
-Ref: Blackfin Function Attributes1822702
-Ref: Blackfin Variable Attributes1822702
-Node: Blackfin Attributes1822702
-Ref: BPF Function Attributes1826242
-Ref: BPF Type Attributes1826242
-Node: BPF Attributes1826242
-Ref: C-SKY Function Attributes1827306
-Node: C-SKY Attributes1827306
-Ref: Epiphany Function Attributes1828077
-Node: Epiphany Attributes1828077
-Ref: H8/300 Function Attributes1830972
-Ref: H8/300 Variable Attributes1830972
-Node: H8/300 Attributes1830972
-Ref: IA-64 Function Attributes1833474
-Ref: IA-64 Variable Attributes1833474
-Node: IA-64 Attributes1833474
-Ref: LoongArch Function Attributes1835071
-Ref: LoongArch Variable Attributes1835071
-Node: LoongArch Attributes1835071
-Ref: M32C Function Attributes1845152
-Node: M32C Attributes1845152
-Ref: M32R/D Function Attributes1847637
-Ref: M32R/D Variable Attributes1847637
-Node: M32R/D Attributes1847637
-Ref: m68k Function Attributes1849189
-Node: m68k Attributes1849189
-Ref: MicroBlaze Function Attributes1850176
-Node: MicroBlaze Attributes1850176
-Ref: Microsoft Windows Function Attributes1851753
-Ref: Microsoft Windows Variable Attributes1851753
-Node: Microsoft Windows Attributes1851753
-Ref: MIPS Function Attributes1858901
-Node: MIPS Attributes1858901
-Ref: MSP430 Function Attributes1865833
-Ref: MSP430 Variable Attributes1865833
-Node: MSP430 Attributes1865833
-Ref: NDS32 Function Attributes1870354
-Node: NDS32 Attributes1870354
-Ref: Nvidia PTX Function Attributes1872374
-Ref: Nvidia PTX Variable Attributes1872374
-Node: Nvidia PTX Attributes1872374
-Ref: PowerPC Function Attributes1873335
-Ref: PowerPC Type Attributes1873335
-Ref: PowerPC Variable Attributes1873335
-Node: PowerPC Attributes1873335
-Ref: RISC-V Function Attributes1881310
-Node: RISC-V Attributes1881310
-Ref: RL78 Function Attributes1885059
-Ref: RL78 Variable Attributes1885059
-Node: RL78 Attributes1885059
-Ref: RX Function Attributes1886056
-Node: RX Attributes1886056
-Ref: S/390 Function Attributes1888168
-Node: S/390 Attributes1888168
-Ref: SH Function Attributes1890138
-Node: SH Attributes1890138
-Ref: Symbian OS Function Attributes1893780
-Node: Symbian OS Attributes1893780
-Ref: V850 Function Attributes1894079
-Ref: V850 Variable Attributes1894079
-Node: V850 Attributes1894079
-Ref: Visium Function Attributes1895096
-Node: Visium Attributes1895096
-Ref: x86 Function Attributes1895602
-Ref: x86 Type Attributes1895602
-Ref: x86 Variable Attributes1895602
-Node: x86 Attributes1895602
-Ref: Xstormy16 Function Attributes1924982
-Ref: Xstormy16 Variable Attributes1924982
-Node: Xstormy16 Attributes1924982
-Node: Attribute Syntax1925839
-Node: Pragmas1937241
-Node: AArch64 Pragmas1938395
-Node: ARM Pragmas1938849
-Node: LoongArch Pragmas1939506
-Node: M32C Pragmas1939832
-Node: PRU Pragmas1940928
-Node: RS/6000 and PowerPC Pragmas1941509
-Node: S/390 Pragmas1942279
-Node: Darwin Pragmas1942855
-Node: Solaris Pragmas1943937
-Node: Symbol-Renaming Pragmas1945134
-Node: Structure-Layout Pragmas1946797
-Node: Weak Pragmas1949616
-Node: Diagnostic Pragmas1950361
-Node: Visibility Pragmas1955219
-Node: Push/Pop Macro Pragmas1955905
-Node: Function Specific Option Pragmas1956900
-Node: Loop-Specific Pragmas1958923
-Node: Thread-Local1961406
-Node: C99 Thread-Local Edits1963541
-Node: C++98 Thread-Local Edits1965613
-Node: OpenMP1969152
-Node: OpenACC1970334
-Node: Inline1971124
-Node: Volatiles1976077
-Node: Using Assembly Language with C1978976
-Node: Basic Asm1980340
-Node: Extended Asm1986354
-Ref: Volatile1991031
-Ref: AssemblerTemplate1995236
-Ref: OutputOperands1999713
-Ref: FlagOutputOperands2007241
-Ref: InputOperands2010563
-Ref: Clobbers and Scratch Registers2015280
-Ref: GotoLabels2024994
-Ref: GenericOperandmodifiers2028754
-Ref: aarch64Operandmodifiers2029983
-Ref: x86Operandmodifiers2031112
-Ref: x86floatingpointasmoperands2034567
-Ref: msp430Operandmodifiers2037990
-Ref: loongarchOperandmodifiers2039779
-Ref: riscvOperandmodifiers2041631
-Ref: shOperandmodifiers2042179
-Node: Constraints2043920
-Node: Simple Constraints2045050
-Node: Multi-Alternative2053404
-Node: Modifiers2055103
-Node: Machine Constraints2058986
-Node: Asm constexprs2116032
-Node: Asm Labels2117140
-Node: Explicit Register Variables2118791
-Ref: Explicit Reg Vars2119005
-Node: Global Register Variables2119695
-Ref: Global Reg Vars2119903
-Node: Local Register Variables2124757
-Ref: Local Reg Vars2125011
-Node: Hard Register Constraints2128701
-Node: Size of an asm2133961
-Node: Syntax Extensions2135463
-Node: Statement Exprs2137656
-Node: Local Labels2143191
-Node: Labels as Values2146191
-Ref: Labels as Values-Footnote-12148880
-Node: Nested Functions2149065
-Node: Typeof2153094
-Node: _Countof2157514
-Node: _Maxof and _Minof2158381
-Node: Offsetof2159034
-Node: Alignment2159882
-Node: Enum Extensions2161582
-Ref: Incomplete Enums2161786
-Node: Boolean Type2163609
-Node: Variadic Macros2164324
-Node: Conditionals2166726
-Node: Case Ranges2167648
-Node: Mixed Labels and Declarations2168364
-Node: C++ Comments2169003
-Node: Escaped Newlines2169563
-Node: Hex Floats2170430
-Node: Binary constants2171579
-Node: Dollar Signs2172308
-Node: Character Escapes2172788
-Node: Raw String Literals2173097
-Node: Alternate Keywords2173723
-Node: Function Names2175340
-Node: Semantic Extensions2177278
-Node: Function Prototypes2177924
-Node: Pointer Arith2179723
-Node: Variadic Pointer Args2180342
-Node: Pointers to Arrays2181094
-Node: Const and Volatile Functions2181886
-Node: Built-in Functions2183124
-Node: Library Builtins2185737
-Node: Numeric Builtins2195071
-Node: Floating-Point Format Builtins2196159
-Node: Bit Operation Builtins2203814
-Node: Byte-Swapping Builtins2216346
-Node: CRC Builtins2217286
-Node: Integer Overflow Builtins2222306
-Node: Stack Allocation2231234
-Node: Nonlocal Gotos2236211
-Node: Constructing Calls2238543
-Node: Return Address2243769
-Node: Stack Scrubbing2249700
-Node: Vector Extensions2252018
-Node: Atomic Memory Access2263686
-Node: __atomic Builtins2264452
-Ref: x86 specific memory model extensions for transactional memory2269787
-Node: __sync Builtins2279241
-Node: Object Size Checking2286295
-Node: New/Delete Builtins2293927
-Node: Other Builtins2295777
-Node: Target Builtins2329294
-Node: AArch64 Built-in Functions2331082
-Node: Alpha Built-in Functions2331778
-Node: ARC Built-in Functions2334905
-Node: ARC SIMD Built-in Functions2340522
-Node: Arm C Language Extensions (ACLE)2351031
-Node: ARM Floating Point Status and Control Intrinsics2352066
-Node: ARM ARMv8-M Security Extensions2352553
-Node: AVR Built-in Functions2353853
-Node: Blackfin Built-in Functions2359543
-Node: BPF Built-in Functions2360169
-Node: FR-V Built-in Functions2366697
-Node: Argument Types2367578
-Node: Directly-mapped Integer Functions2369513
-Node: Directly-mapped Media Functions2370793
-Node: Raw read/write Functions2380131
-Node: Other Built-in Functions2381075
-Node: LoongArch Base Built-in Functions2382293
-Node: Data Types2382724
-Node: Directly-mapped Builtin Functions2383168
-Node: Directly-mapped Division Builtin Functions2388790
-Node: Other Builtin Functions2389329
-Node: LoongArch SX Vector Intrinsics2390125
-Node: SX Data Types2390656
-Node: Directly-mapped SX Builtin Functions2392097
-Node: Directly-mapped SX Division Builtin Functions2429348
-Node: LoongArch ASX Vector Intrinsics2429890
-Node: ASX Data Types2430492
-Node: Directly-mapped ASX Builtin Functions2431940
-Node: Directly-mapped ASX Division Builtin Functions2471587
-Node: Directly-mapped SX and ASX Conversion Builtin Functions2472208
-Node: MIPS DSP Built-in Functions2478978
-Node: MIPS Paired-Single Support2491945
-Node: MIPS Loongson Built-in Functions2493468
-Node: Paired-Single Arithmetic2500030
-Node: Paired-Single Built-in Functions2501157
-Node: MIPS-3D Built-in Functions2504020
-Node: MIPS SIMD Architecture (MSA) Support2509794
-Node: MIPS SIMD Architecture Built-in Functions2512798
-Node: Other MIPS Built-in Functions2539652
-Node: MSP430 Built-in Functions2540685
-Node: NDS32 Built-in Functions2542098
-Node: Nvidia PTX Built-in Functions2543393
-Node: Basic PowerPC Built-in Functions2543987
-Node: Basic PowerPC Built-in Functions Available on all Configurations2544847
-Node: Basic PowerPC Built-in Functions Available on ISA 2.052554220
-Node: Basic PowerPC Built-in Functions Available on ISA 2.062561627
-Node: Basic PowerPC Built-in Functions Available on ISA 2.072563743
-Node: Basic PowerPC Built-in Functions Available on ISA 3.02564606
-Node: Basic PowerPC Built-in Functions Available on ISA 3.12572144
-Node: PowerPC AltiVec/VSX Built-in Functions2576125
-Node: PowerPC AltiVec Built-in Functions on ISA 2.052585074
-Node: PowerPC AltiVec Built-in Functions Available on ISA 2.062610478
-Node: PowerPC AltiVec Built-in Functions Available on ISA 2.072618203
-Node: PowerPC AltiVec Built-in Functions Available on ISA 3.02628337
-Node: PowerPC AltiVec Built-in Functions Available on ISA 3.12645367
-Node: PowerPC Hardware Transactional Memory Built-in Functions2681550
-Node: PowerPC Atomic Memory Operation Functions2690152
-Node: PowerPC Matrix-Multiply Assist Built-in Functions2692719
-Node: PRU Built-in Functions2698848
-Node: RISC-V Built-in Functions2700128
-Node: RISC-V Vector Intrinsics2700806
-Node: CORE-V Built-in Functions2701347
-Node: RX Built-in Functions2741226
-Node: S/390 System z Built-in Functions2745320
-Node: SH Built-in Functions2750681
-Node: SPARC VIS Built-in Functions2752445
-Node: TI C6X Built-in Functions2760996
-Node: x86 Built-in Functions2762047
-Node: x86 transactional memory intrinsics2829548
-Node: x86 control-flow protection intrinsics2832902
-Node: C++ Extensions2834689
-Node: C++ Volatiles2836275
-Node: Restricted Pointers2838623
-Node: Vague Linkage2840266
-Node: C++ Interface2843917
-Ref: C++ Interface-Footnote-12847806
-Node: Template Instantiation2847960
-Node: Bound member functions2854080
-Node: C++ Attributes2855624
-Node: Function Multiversioning2861480
-Node: Type Traits2865231
-Node: Deprecated Features2874493
-Node: Backwards Compatibility2875822
-Node: Objective-C2876906
-Node: GNU Objective-C runtime API2877513
-Node: Modern GNU Objective-C runtime API2878520
-Node: Traditional GNU Objective-C runtime API2881032
-Node: Executing code before main2881771
-Node: What you can and what you cannot do in +load2884607
-Node: Type encoding2887091
-Node: Legacy type encoding2892853
-Node: @encode2893957
-Node: Method signatures2894538
-Node: Garbage Collection2896596
-Node: Constant string objects2899322
-Node: compatibility_alias2901887
-Node: Exceptions2902648
-Node: Synchronization2905446
-Node: Fast enumeration2906666
-Node: Using fast enumeration2906978
-Node: c99-like fast enumeration syntax2908217
-Node: Fast enumeration details2908924
-Node: Fast enumeration protocol2911350
-Node: Messaging with the GNU Objective-C runtime2914594
-Node: Dynamically registering methods2915986
-Node: Forwarding hook2917733
-Node: Compatibility2920845
-Node: Gcov2927485
-Node: Gcov Intro2928161
-Node: Invoking Gcov2930953
-Ref: gcov prime paths example2962427
-Node: Gcov and Optimization2970487
-Node: Gcov Data Files2974320
-Node: Cross-profiling2975789
-Node: Freestanding Environments2977725
-Node: Gcov-tool2992856
-Node: Gcov-tool Intro2993289
-Node: Invoking Gcov-tool2995671
-Node: Gcov-dump2999268
-Node: Gcov-dump Intro2999595
-Node: Invoking Gcov-dump2999870
-Node: lto-dump3000667
-Node: lto-dump Intro3000970
-Node: Invoking lto-dump3001228
-Node: Trouble3002396
-Node: Actual Bugs3003813
-Node: Interoperation3004270
-Node: Incompatibilities3011319
-Node: Fixed Headers3019737
-Node: Standard Libraries3021411
-Node: Disappointments3022891
-Node: C++ Misunderstandings3027296
-Node: Static Definitions3028107
-Node: Name lookup3029192
-Ref: Name lookup-Footnote-13034101
-Node: Temporaries3034290
-Node: Copy Assignment3036318
-Node: Non-bugs3038185
-Node: Warnings and Errors3048863
-Node: Bugs3050653
-Node: Bug Criteria3051120
-Node: Bug Reporting3053071
-Node: Service3053289
-Node: Contributing3054114
-Node: Funding3054860
-Node: GNU Project3057349
-Node: Copying3057997
-Node: GNU Free Documentation License3095526
-Node: Contributors3120652
-Node: Indices3163626
-Node: Option Index3163938
-Node: Attribute Index3578275
-Node: Concept and Symbol Index3615421
+Node: G++ and GCC4259
+Node: Standards6335
+Node: Invoking GCC22776
+Node: Option Summary28120
+Node: Overall Options94440
+Node: Invoking G++124013
+Node: C Dialect Options125734
+Ref: char type signedness143446
+Node: C++ Dialect Options146943
+Node: Objective-C and Objective-C++ Dialect Options231929
+Node: OpenMP and OpenACC Options244111
+Node: Diagnostic Message Formatting Options248999
+Node: Warning Options285071
+Ref: Wtrigraphs418486
+Node: Static Analyzer Options474667
+Node: Debugging Options521458
+Node: Optimize Options544179
+Ref: Type-punning628135
+Node: Instrumentation Options682848
+Node: Preprocessor Options748481
+Ref: dashMF753821
+Ref: fdollars-in-identifiers758850
+Node: Assembler Options772348
+Node: Link Options773109
+Ref: Link Options-Footnote-1791824
+Node: Directory Options792362
+Node: Code Gen Options802743
+Node: Developer Options835354
+Ref: Submodel Options885992
+Node: Target-Specific Options885992
+Node: AArch64 Options887900
+Ref: aarch64-feature-modifiers909541
+Node: Adapteva Epiphany Options920185
+Node: AMD GCN Options927119
+Node: ARC Options931539
+Node: ARM Options950308
+Node: AVR Options998054
+Ref: avr2998998
+Ref: avr25999317
+Ref: avr31000025
+Ref: avr311000165
+Ref: avr351000294
+Ref: avr41000637
+Ref: avr51001217
+Ref: avr511003510
+Ref: avr61003863
+Ref: avrxmega21004087
+Ref: avrxmega31004968
+Ref: avrxmega41007081
+Ref: avrxmega51007638
+Ref: avrxmega61007838
+Ref: avrxmega71008390
+Ref: avrtiny1008596
+Ref: avr11008902
+Ref: eind1019738
+Ref: ramp1024688
+Ref: avr-macros1026281
+Node: Blackfin Options1036179
+Node: C6X Options1044402
+Node: CRIS Options1046296
+Node: C-SKY Options1050454
+Node: Cygwin and MinGW Options1056712
+Node: Darwin Options1061275
+Node: DEC Alpha Options1071855
+Node: eBPF Options1084956
+Node: FR30 Options1088780
+Node: FRV Options1089358
+Node: FT32 Options1095409
+Node: GNU/Linux Options1096247
+Node: H8/300 Options1097829
+Node: HPPA Options1099372
+Node: IA-64 Options1110252
+Node: LM32 Options1118101
+Node: LoongArch Options1118660
+Node: LynxOS Options1133698
+Node: M32C Options1134171
+Node: M32R/D Options1135481
+Node: M680x0 Options1139161
+Node: MCore Options1154800
+Node: MicroBlaze Options1156568
+Node: MIPS Options1159692
+Node: MMIX Options1199817
+Node: MN10300 Options1202739
+Node: Moxie Options1205266
+Node: MSP430 Options1205815
+Node: NDS32 Options1214059
+Node: Nvidia PTX Options1219530
+Node: OpenRISC Options1224239
+Node: PDP-11 Options1227091
+Node: Picolibc Options1228496
+Node: PowerPC Options1231653
+Node: PRU Options1231880
+Node: RISC-V Options1235811
+Node: RL78 Options1277676
+Node: RS/6000 and PowerPC Options1281665
+Node: RX Options1326105
+Node: S/390 and zSeries Options1335178
+Node: SH Options1351546
+Node: Solaris 2 Options1367124
+Node: SPARC Options1368574
+Node: System V Options1385529
+Node: V850 Options1386163
+Node: VAX Options1393688
+Node: Visium Options1394811
+Node: VMS Options1397224
+Node: VxWorks Options1398095
+Node: x86 Options1399651
+Node: x86 Windows Options1494078
+Node: Xstormy16 Options1494292
+Node: Xtensa Options1494597
+Node: zSeries Options1500749
+Node: Environment Variables1500952
+Node: Precompiled Headers1510967
+Node: C++ Modules1517307
+Node: C++ Module Mapper1523711
+Node: C++ Module Preprocessing1528964
+Node: C++ Compiled Module Interface1530852
+Ref: C++ Compiled Module Interface-Footnote-11534272
+Ref: C++ Compiled Module Interface-Footnote-21534361
+Node: C Implementation1534417
+Node: Translation implementation1536192
+Node: Environment implementation1536831
+Node: Identifiers implementation1537404
+Node: Characters implementation1538550
+Node: Integers implementation1542917
+Node: Floating point implementation1545133
+Node: Constant expressions implementation1548840
+Node: Arrays and pointers implementation1549662
+Ref: Arrays and pointers implementation-Footnote-11551164
+Node: Hints implementation1551294
+Node: Structures unions enumerations and bit-fields implementation1552869
+Node: Qualifiers implementation1555331
+Node: Types implementation1557419
+Node: Declarators implementation1558139
+Node: Statements implementation1558481
+Node: Preprocessing directives implementation1558821
+Node: Library functions implementation1561991
+Node: Architecture implementation1562676
+Node: Locale-specific behavior implementation1564447
+Node: C++ Implementation1564752
+Node: Conditionally-supported behavior1566036
+Node: Exception handling1566663
+Node: C Extensions1567077
+Node: Additional Numeric Types1568781
+Node: __int1281569518
+Node: Long Long1570058
+Node: Complex1571607
+Node: Floating Types1576811
+Node: Half-Precision1580539
+Node: Decimal Float1584676
+Node: Fixed-Point1586789
+Node: Aggregate Types1590561
+Node: Variable Length1591709
+Node: Zero Length1594603
+Node: Empty Structures1600552
+Node: Flexible Array Members in Unions1600984
+Node: Flexible Array Members alone in Structures1601441
+Node: Unnamed Fields1601860
+Node: Cast to Union1604174
+Node: Subscripting1605929
+Node: Initializers1606659
+Node: Compound Literals1607159
+Node: Designated Inits1610958
+Node: Named Address Spaces1614937
+Ref: AVR Named Address Spaces1615632
+Ref: Function Attributes1623452
+Ref: Variable Attributes1623452
+Ref: Type Attributes1623452
+Ref: Label Attributes1623452
+Ref: Enumerator Attributes1623452
+Ref: Statement Attributes1623452
+Node: Attributes1623452
+Ref: Common Function Attributes1630236
+Ref: Common Variable Attributes1630236
+Ref: Common Type Attributes1630236
+Node: Common Attributes1630236
+Ref: Target Format Checks1675688
+Ref: Solaris Format Checks1675912
+Ref: Darwin Format Checks1676227
+Ref: Common Attributes-Footnote-11788378
+Node: Target-Specific Attributes1788695
+Ref: AArch64 Function Attributes1789596
+Node: AArch64 Attributes1789596
+Ref: AMD GCN Function Attributes1798855
+Node: AMD GCN Attributes1798855
+Ref: ARC Function Attributes1802047
+Ref: ARC Type Attributes1802047
+Ref: ARC Variable Attributes1802047
+Node: ARC Attributes1802047
+Ref: ARM Function Attributes1805300
+Ref: ARM Type Attributes1805300
+Node: ARM Attributes1805300
+Ref: AVR Function Attributes1811027
+Ref: AVR Variable Attributes1811027
+Node: AVR Attributes1811027
+Ref: Blackfin Function Attributes1822707
+Ref: Blackfin Variable Attributes1822707
+Node: Blackfin Attributes1822707
+Ref: BPF Function Attributes1826247
+Ref: BPF Type Attributes1826247
+Node: BPF Attributes1826247
+Ref: C-SKY Function Attributes1827311
+Node: C-SKY Attributes1827311
+Ref: Epiphany Function Attributes1828082
+Node: Epiphany Attributes1828082
+Ref: H8/300 Function Attributes1830977
+Ref: H8/300 Variable Attributes1830977
+Node: H8/300 Attributes1830977
+Ref: IA-64 Function Attributes1833479
+Ref: IA-64 Variable Attributes1833479
+Node: IA-64 Attributes1833479
+Ref: LoongArch Function Attributes1835076
+Ref: LoongArch Variable Attributes1835076
+Node: LoongArch Attributes1835076
+Ref: M32C Function Attributes1845157
+Node: M32C Attributes1845157
+Ref: M32R/D Function Attributes1847642
+Ref: M32R/D Variable Attributes1847642
+Node: M32R/D Attributes1847642
+Ref: m68k Function Attributes1849194
+Node: m68k Attributes1849194
+Ref: MicroBlaze Function Attributes1850181
+Node: MicroBlaze Attributes1850181
+Ref: Microsoft Windows Function Attributes1851758
+Ref: Microsoft Windows Variable Attributes1851758
+Node: Microsoft Windows Attributes1851758
+Ref: MIPS Function Attributes1858906
+Node: MIPS Attributes1858906
+Ref: MSP430 Function Attributes1865838
+Ref: MSP430 Variable Attributes1865838
+Node: MSP430 Attributes1865838
+Ref: NDS32 Function Attributes1870359
+Node: NDS32 Attributes1870359
+Ref: Nvidia PTX Function Attributes1872379
+Ref: Nvidia PTX Variable Attributes1872379
+Node: Nvidia PTX Attributes1872379
+Ref: PowerPC Function Attributes1873340
+Ref: PowerPC Type Attributes1873340
+Ref: PowerPC Variable Attributes1873340
+Node: PowerPC Attributes1873340
+Ref: RISC-V Function Attributes1881315
+Node: RISC-V Attributes1881315
+Ref: RL78 Function Attributes1885064
+Ref: RL78 Variable Attributes1885064
+Node: RL78 Attributes1885064
+Ref: RX Function Attributes1886061
+Node: RX Attributes1886061
+Ref: S/390 Function Attributes1888173
+Node: S/390 Attributes1888173
+Ref: SH Function Attributes1890143
+Node: SH Attributes1890143
+Ref: Symbian OS Function Attributes1893785
+Node: Symbian OS Attributes1893785
+Ref: V850 Function Attributes1894084
+Ref: V850 Variable Attributes1894084
+Node: V850 Attributes1894084
+Ref: Visium Function Attributes1895101
+Node: Visium Attributes1895101
+Ref: x86 Function Attributes1895607
+Ref: x86 Type Attributes1895607
+Ref: x86 Variable Attributes1895607
+Node: x86 Attributes1895607
+Ref: Xstormy16 Function Attributes1924987
+Ref: Xstormy16 Variable Attributes1924987
+Node: Xstormy16 Attributes1924987
+Node: Attribute Syntax1925844
+Node: Pragmas1937246
+Node: AArch64 Pragmas1938400
+Node: ARM Pragmas1938854
+Node: LoongArch Pragmas1939511
+Node: M32C Pragmas1939837
+Node: PRU Pragmas1940933
+Node: RS/6000 and PowerPC Pragmas1941514
+Node: S/390 Pragmas1942284
+Node: Darwin Pragmas1942860
+Node: Solaris Pragmas1943942
+Node: Symbol-Renaming Pragmas1945139
+Node: Structure-Layout Pragmas1946802
+Node: Weak Pragmas1949621
+Node: Diagnostic Pragmas1950366
+Node: Visibility Pragmas1955224
+Node: Push/Pop Macro Pragmas1955910
+Node: Function Specific Option Pragmas1956905
+Node: Loop-Specific Pragmas1958928
+Node: Thread-Local1961411
+Node: C99 Thread-Local Edits1963546
+Node: C++98 Thread-Local Edits1965618
+Node: OpenMP1969157
+Node: OpenACC1970339
+Node: Inline1971129
+Node: Volatiles1976082
+Node: Using Assembly Language with C1978981
+Node: Basic Asm1980345
+Node: Extended Asm1986359
+Ref: Volatile1991036
+Ref: AssemblerTemplate1995241
+Ref: OutputOperands1999718
+Ref: FlagOutputOperands2007246
+Ref: InputOperands2010568
+Ref: Clobbers and Scratch Registers2015285
+Ref: GotoLabels2024999
+Ref: GenericOperandmodifiers2028759
+Ref: aarch64Operandmodifiers2029988
+Ref: x86Operandmodifiers2031117
+Ref: x86floatingpointasmoperands2034572
+Ref: msp430Operandmodifiers2037995
+Ref: loongarchOperandmodifiers2039784
+Ref: riscvOperandmodifiers2041636
+Ref: shOperandmodifiers2042184
+Node: Constraints2043925
+Node: Simple Constraints2045055
+Node: Multi-Alternative2053409
+Node: Modifiers2055108
+Node: Machine Constraints2058991
+Node: Asm constexprs2116037
+Node: Asm Labels2117145
+Node: Explicit Register Variables2118796
+Ref: Explicit Reg Vars2119010
+Node: Global Register Variables2119700
+Ref: Global Reg Vars2119908
+Node: Local Register Variables2124762
+Ref: Local Reg Vars2125016
+Node: Hard Register Constraints2128706
+Node: Size of an asm2133966
+Node: Syntax Extensions2135468
+Node: Statement Exprs2137661
+Node: Local Labels2143196
+Node: Labels as Values2146196
+Ref: Labels as Values-Footnote-12148885
+Node: Nested Functions2149070
+Node: Typeof2153099
+Node: _Countof2157519
+Node: _Maxof and _Minof2158386
+Node: Offsetof2159039
+Node: Alignment2159887
+Node: Enum Extensions2161587
+Ref: Incomplete Enums2161791
+Node: Boolean Type2163614
+Node: Variadic Macros2164329
+Node: Conditionals2166731
+Node: Case Ranges2167653
+Node: Mixed Labels and Declarations2168369
+Node: C++ Comments2169008
+Node: Escaped Newlines2169568
+Node: Hex Floats2170435
+Node: Binary constants2171584
+Node: Dollar Signs2172313
+Node: Character Escapes2172793
+Node: Raw String Literals2173102
+Node: Alternate Keywords2173728
+Node: Function Names2175345
+Node: Semantic Extensions2177283
+Node: Function Prototypes2177929
+Node: Pointer Arith2179728
+Node: Variadic Pointer Args2180347
+Node: Pointers to Arrays2181099
+Node: Const and Volatile Functions2181891
+Node: Built-in Functions2183129
+Node: Library Builtins2185742
+Node: Numeric Builtins2195076
+Node: Floating-Point Format Builtins2196164
+Node: Bit Operation Builtins2203819
+Node: Byte-Swapping Builtins2216351
+Node: CRC Builtins2217291
+Node: Integer Overflow Builtins2222311
+Node: Stack Allocation2231239
+Node: Nonlocal Gotos2236216
+Node: Constructing Calls2238548
+Node: Return Address2243774
+Node: Stack Scrubbing2249705
+Node: Vector Extensions2252023
+Node: Atomic Memory Access2263691
+Node: __atomic Builtins2264457
+Ref: x86 specific memory model extensions for transactional memory2269792
+Node: __sync Builtins2279246
+Node: Object Size Checking2286300
+Node: New/Delete Builtins2293932
+Node: Other Builtins2295782
+Node: Target Builtins2329299
+Node: AArch64 Built-in Functions2331087
+Node: Alpha Built-in Functions2331783
+Node: ARC Built-in Functions2334910
+Node: ARC SIMD Built-in Functions2340527
+Node: Arm C Language Extensions (ACLE)2351036
+Node: ARM Floating Point Status and Control Intrinsics2352071
+Node: ARM ARMv8-M Security Extensions2352558
+Node: AVR Built-in Functions2353858
+Node: Blackfin Built-in Functions2359548
+Node: BPF Built-in Functions2360174
+Node: FR-V Built-in Functions2366702
+Node: Argument Types2367583
+Node: Directly-mapped Integer Functions2369518
+Node: Directly-mapped Media Functions2370798
+Node: Raw read/write Functions2380136
+Node: Other Built-in Functions2381080
+Node: LoongArch Base Built-in Functions2382298
+Node: Data Types2382729
+Node: Directly-mapped Builtin Functions2383173
+Node: Directly-mapped Division Builtin Functions2388795
+Node: Other Builtin Functions2389334
+Node: LoongArch SX Vector Intrinsics2390130
+Node: SX Data Types2390661
+Node: Directly-mapped SX Builtin Functions2392102
+Node: Directly-mapped SX Division Builtin Functions2429353
+Node: LoongArch ASX Vector Intrinsics2429895
+Node: ASX Data Types2430497
+Node: Directly-mapped ASX Builtin Functions2431945
+Node: Directly-mapped ASX Division Builtin Functions2471592
+Node: Directly-mapped SX and ASX Conversion Builtin Functions2472213
+Node: MIPS DSP Built-in Functions2478983
+Node: MIPS Paired-Single Support2491950
+Node: MIPS Loongson Built-in Functions2493473
+Node: Paired-Single Arithmetic2500035
+Node: Paired-Single Built-in Functions2501162
+Node: MIPS-3D Built-in Functions2504025
+Node: MIPS SIMD Architecture (MSA) Support2509799
+Node: MIPS SIMD Architecture Built-in Functions2512803
+Node: Other MIPS Built-in Functions2539657
+Node: MSP430 Built-in Functions2540690
+Node: NDS32 Built-in Functions2542103
+Node: Nvidia PTX Built-in Functions2543398
+Node: Basic PowerPC Built-in Functions2543992
+Node: Basic PowerPC Built-in Functions Available on all Configurations2544852
+Node: Basic PowerPC Built-in Functions Available on ISA 2.052554225
+Node: Basic PowerPC Built-in Functions Available on ISA 2.062561632
+Node: Basic PowerPC Built-in Functions Available on ISA 2.072563748
+Node: Basic PowerPC Built-in Functions Available on ISA 3.02564611
+Node: Basic PowerPC Built-in Functions Available on ISA 3.12572149
+Node: PowerPC AltiVec/VSX Built-in Functions2576130
+Node: PowerPC AltiVec Built-in Functions on ISA 2.052585079
+Node: PowerPC AltiVec Built-in Functions Available on ISA 2.062610483
+Node: PowerPC AltiVec Built-in Functions Available on ISA 2.072618208
+Node: PowerPC AltiVec Built-in Functions Available on ISA 3.02628342
+Node: PowerPC AltiVec Built-in Functions Available on ISA 3.12645372
+Node: PowerPC Hardware Transactional Memory Built-in Functions2681555
+Node: PowerPC Atomic Memory Operation Functions2690157
+Node: PowerPC Matrix-Multiply Assist Built-in Functions2692724
+Node: PRU Built-in Functions2698853
+Node: RISC-V Built-in Functions2700133
+Node: RISC-V Vector Intrinsics2700811
+Node: CORE-V Built-in Functions2701352
+Node: RX Built-in Functions2741231
+Node: S/390 System z Built-in Functions2745325
+Node: SH Built-in Functions2750686
+Node: SPARC VIS Built-in Functions2752450
+Node: TI C6X Built-in Functions2761001
+Node: x86 Built-in Functions2762052
+Node: x86 transactional memory intrinsics2829553
+Node: x86 control-flow protection intrinsics2832907
+Node: C++ Extensions2834694
+Node: C++ Volatiles2836280
+Node: Restricted Pointers2838628
+Node: Vague Linkage2840271
+Node: C++ Interface2843922
+Ref: C++ Interface-Footnote-12847811
+Node: Template Instantiation2847965
+Node: Bound member functions2854085
+Node: C++ Attributes2855629
+Node: Function Multiversioning2861485
+Node: Type Traits2865236
+Node: Deprecated Features2874498
+Node: Backwards Compatibility2875827
+Node: Objective-C2876911
+Node: GNU Objective-C runtime API2877518
+Node: Modern GNU Objective-C runtime API2878525
+Node: Traditional GNU Objective-C runtime API2881037
+Node: Executing code before main2881776
+Node: What you can and what you cannot do in +load2884612
+Node: Type encoding2887096
+Node: Legacy type encoding2892858
+Node: @encode2893962
+Node: Method signatures2894543
+Node: Garbage Collection2896601
+Node: Constant string objects2899327
+Node: compatibility_alias2901892
+Node: Exceptions2902653
+Node: Synchronization2905451
+Node: Fast enumeration2906671
+Node: Using fast enumeration2906983
+Node: c99-like fast enumeration syntax2908222
+Node: Fast enumeration details2908929
+Node: Fast enumeration protocol2911355
+Node: Messaging with the GNU Objective-C runtime2914599
+Node: Dynamically registering methods2915991
+Node: Forwarding hook2917738
+Node: Compatibility2920850
+Node: Gcov2927490
+Node: Gcov Intro2928166
+Node: Invoking Gcov2930958
+Ref: gcov prime paths example2962432
+Node: Gcov and Optimization2970492
+Node: Gcov Data Files2974325
+Node: Cross-profiling2975794
+Node: Freestanding Environments2977730
+Node: Gcov-tool2992861
+Node: Gcov-tool Intro2993294
+Node: Invoking Gcov-tool2995676
+Node: Gcov-dump2999273
+Node: Gcov-dump Intro2999600
+Node: Invoking Gcov-dump2999875
+Node: lto-dump3000672
+Node: lto-dump Intro3000975
+Node: Invoking lto-dump3001233
+Node: Trouble3002401
+Node: Actual Bugs3003818
+Node: Interoperation3004275
+Node: Incompatibilities3011324
+Node: Fixed Headers3019742
+Node: Standard Libraries3021416
+Node: Disappointments3022896
+Node: C++ Misunderstandings3027301
+Node: Static Definitions3028112
+Node: Name lookup3029197
+Ref: Name lookup-Footnote-13034106
+Node: Temporaries3034295
+Node: Copy Assignment3036323
+Node: Non-bugs3038190
+Node: Warnings and Errors3048868
+Node: Bugs3050658
+Node: Bug Criteria3051125
+Node: Bug Reporting3053076
+Node: Service3053294
+Node: Contributing3054119
+Node: Funding3054865
+Node: GNU Project3057354
+Node: Copying3058002
+Node: GNU Free Documentation License3095531
+Node: Contributors3120657
+Node: Indices3163631
+Node: Option Index3163943
+Node: Attribute Index3578280
+Node: Concept and Symbol Index3615426
 
 End Tag Table
 

@@ -64,6 +64,8 @@ enum optab_tag {
   sdot_prod_optab,
   udot_prod_optab,
   usdot_prod_optab,
+  usad_optab,
+  ssad_optab,
   while_ult_optab,
   select_vl_optab,
   add_optab,
@@ -347,10 +349,10 @@ enum optab_tag {
   uavg_ceil_optab,
   savg_sub_floor_optab,
   uavg_sub_floor_optab,
-  usad_optab,
-  ssad_optab,
   smulhs_optab,
   smulhrs_optab,
+  ssmulhs_optab,
+  ssmulhrs_optab,
   umulhs_optab,
   umulhrs_optab,
   sdiv_pow2_optab,
@@ -487,10 +489,10 @@ enum optab_tag {
   LAST_NORM_OPTAB = iorn_optab
 };
 
-#define NUM_OPTABS          475
+#define NUM_OPTABS          477
 #define NUM_CONVLIB_OPTABS  17
 #define NUM_NORMLIB_OPTABS  80
-#define NUM_OPTAB_PATTERNS  15167
+#define NUM_OPTAB_PATTERNS  15249
 typedef enum optab_tag optab;
 typedef enum optab_tag convert_optab;
 typedef enum optab_tag direct_optab;

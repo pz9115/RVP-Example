@@ -19,26 +19,31 @@ sources/
 ```
 
 Sources are local dependencies, not tracked in this example repository.
-See `VERSION.json` for the validated component versions.
+Both bundled compilers use [ruyisdk/riscv-gcc f71bfd58ec8](https://github.com/ruyisdk/riscv-gcc/commit/f71bfd58ec86e8b5c46943e23dde748571d4f3c4)
+from `p-rebase`. See `VERSION.json` for the exact revisions. To reuse the other
+sources with a separate GCC checkout, set `GCC_SOURCE` before building:
 
-The older demo GCC snapshot has an RV32 64-bit addition selection bug.
-For RV32 builds, the recipe applies `patches/rv32-wide-add.patch` to a private
-source copy under the build directory. Original sources are not modified.
-An already-applied fix is accepted; an unexpected pattern stops the build.
-The standalone carry regression and large-image SAD test cover this fix.
+```bash
+export GCC_SOURCE=/path/to/riscv-gcc
+git -C "$GCC_SOURCE" rev-parse HEAD
+```
+
+For Git checkouts the build includes the short GCC revision in the version
+string. The bundled revision already handles RV32 64-bit addition correctly.
+For older snapshots, the recipe applies `patches/rv32-wide-add.patch` to
+a private source copy if needed. It never patches the original sources.
 
 Both bundled GCC headers use result-type names for packed absolute values,
 absolute differences and horizontal products, including the Q15 dot product.
-This backports the public API from [ruyisdk/riscv-gcc 72f345935b2d](https://github.com/ruyisdk/riscv-gcc/commit/72f345935b2d3831421c1319e3d029206ce67cc4)
-without changing the compiler's internal builtins. For example,
+These names are part of the pinned GCC revision. For example,
 `__riscv_pm2add_i32x2` takes two `int16x4_t` operands; the form taking two
 `int32x2_t` operands and returning `int64_t` is `__riscv_pm2add_i64`.
-The build probes the installed header and applies `patches/packed-result-types.patch`
-only if necessary. It repeats the type checks after patching.
+The build uses `patches/packed-result-types.patch` only for older headers
+that fail the result-type checks.
 
-Packed loads also accept pointers to read-only data. The independent
-`patches/packed-loads-const.patch` covers GCC snapshots that predate this
-change; stores still require writable memory. To check this patch against
+The only header patch needed for the pinned revision is
+`patches/packed-loads-const.patch`. Packed loads accept pointers to read-only
+data; stores still require writable memory. To check this patch against
 a GCC source tree, run `git apply --check --directory=gcc/config/riscv`
 with the absolute path to the patch from the GCC repository root.
 
@@ -90,8 +95,7 @@ bash scripts/build-qemu.sh
 QEMU builds both RV32 and RV64 Linux-user emulators. The scripts use two jobs
 and a 3 GiB per-process address-space limit. Set `JOBS=1` on constrained hosts.
 The toolchain recipe also permits `JOBS=3` or `JOBS=4`; use these only with
-enough memory for concurrent compiler processes. The RV32 tools were built
-with up to four jobs under the same per-process limit.
+enough memory for concurrent compiler processes.
 Build the components sequentially when memory is limited.
 
 `BUILD_ROOT`, `QEMU_BUILD_ROOT`, `PREFIX` and `QEMU_PREFIX` select alternate

@@ -171,9 +171,6 @@ RVP_OP_ATTRS ty __riscv_##name (ty __rs1, scalar_ty __rs2)                 \
     return __rs1 op splat (ty, __rs2);                                     \
   }
 
-#define RVP_SCALAR_SHIFT_OP(name, ty, scalar_ty, op)                       \
-  RVP_VECTOR_OP (name, ty, scalar_ty, ty, op)
-
 #define RVP_CMP_OP(name, ty, rty, op)                                      \
   RVP_VECTOR_OP (name, ty, ty, rty, op)
 
@@ -202,6 +199,60 @@ RVP_OP_ATTRS rty __riscv_##name (ty __rs1, ty __rs2)                       \
     ty __max = (__c & __rs1) | (~__c & __rs2);                             \
     ty __min = (__c & __rs2) | (~__c & __rs1);                             \
     return (rty) (__max - __min);                                          \
+  }
+
+#define RVP_PAIR_OP(name, ty, i, j)                                        \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                        \
+  {                                                                        \
+    return (ty) { __rs1[i], __rs2[j], __rs1[(i) + 2], __rs2[(j) + 2] };    \
+  }
+
+#define RVP_MULH_OP(name, ty, wty, op)                                    \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return (ty) { ((wty) __rs1[0] op (wty) __rs2[0]) >> 16,               \
+                  ((wty) __rs1[1] op (wty) __rs2[1]) >> 16 };             \
+  }
+
+#define RVP_PAIR8_EE(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 0, 8, 2, 10, 4, 12, 6, 14); \
+  }
+#define RVP_PAIR8_EO(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 0, 9, 2, 11, 4, 13, 6, 15); \
+  }
+#define RVP_PAIR8_OE(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 1, 8, 3, 10, 5, 12, 7, 14); \
+  }
+#define RVP_PAIR8_OO(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 1, 9, 3, 11, 5, 13, 7, 15); \
+  }
+#define RVP_PAIR4_EE(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 0, 4, 2, 6);            \
+  }
+#define RVP_PAIR4_EO(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 0, 5, 2, 7);            \
+  }
+#define RVP_PAIR4_OE(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 1, 4, 3, 6);            \
+  }
+#define RVP_PAIR4_OO(name, ty)                                            \
+RVP_OP_ATTRS ty __riscv_##name (ty __rs1, ty __rs2)                       \
+  {                                                                       \
+    return __builtin_shufflevector (__rs1, __rs2, 1, 5, 3, 7);            \
   }
 
 #define RVP_LOAD(name, vector_type, element_type, memory_type)              \
@@ -456,8 +507,8 @@ CREATE_RVP_INTRINSIC (uint64_t, usati_u64, int64_t, const unsigned)
 /* Scalar saturating and rounding shifts.  */
 CREATE_RVP_INTRINSIC (int32_t, ssha_i32, int32_t, int)
 CREATE_RVP_INTRINSIC (int32_t, sshar_i32, int32_t, int)
-CREATE_RVP_INTRINSIC (uint32_t, sshl_u32, int32_t, int)
-CREATE_RVP_INTRINSIC (uint32_t, sshlr_u32, int32_t, int)
+CREATE_RVP_INTRINSIC (uint32_t, sshl_u32, uint32_t, int)
+CREATE_RVP_INTRINSIC (uint32_t, sshlr_u32, uint32_t, int)
 #if __riscv_xlen == 64
 CREATE_RVP_INTRINSIC (int64_t, sha_i64, int64_t, int)
 CREATE_RVP_INTRINSIC (int64_t, shar_i64, int64_t, int)
@@ -791,26 +842,26 @@ CREATE_RVP_INTRINSIC (int16x4_t, psati_i16x4, int16x4_t, unsigned)
 CREATE_RVP_INTRINSIC (int32x2_t, psati_i32x2, int32x2_t, unsigned)
 
 /* Packed Shifts.  */
-RVP_SCALAR_SHIFT_OP (psll_s_u8x4,  uint8x4_t,  unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_i8x4,  int8x4_t,   unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_u16x2, uint16x2_t, unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_i16x2, int16x2_t,  unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psrl_s_u8x4,  uint8x4_t,  unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psrl_s_u16x2, uint16x2_t, unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psra_s_i8x4,  int8x4_t,   unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psra_s_i16x2, int16x2_t,  unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psll_s_u8x8,  uint8x8_t,  unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_i8x8,  int8x8_t,   unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_u16x4, uint16x4_t, unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_i16x4, int16x4_t,  unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_u32x2, uint32x2_t, unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psll_s_i32x2, int32x2_t,  unsigned, <<)
-RVP_SCALAR_SHIFT_OP (psrl_s_u8x8,  uint8x8_t,  unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psrl_s_u16x4, uint16x4_t, unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psrl_s_u32x2, uint32x2_t, unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psra_s_i8x8,  int8x8_t,   unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psra_s_i16x4, int16x4_t,  unsigned, >>)
-RVP_SCALAR_SHIFT_OP (psra_s_i32x2, int32x2_t,  unsigned, >>)
+CREATE_RVP_INTRINSIC (uint8x4_t, psll_s_u8x4, uint8x4_t, unsigned)
+CREATE_RVP_INTRINSIC (int8x4_t, psll_s_i8x4, int8x4_t, unsigned)
+CREATE_RVP_INTRINSIC (uint16x2_t, psll_s_u16x2, uint16x2_t, unsigned)
+CREATE_RVP_INTRINSIC (int16x2_t, psll_s_i16x2, int16x2_t, unsigned)
+CREATE_RVP_INTRINSIC (uint8x4_t, psrl_s_u8x4, uint8x4_t, unsigned)
+CREATE_RVP_INTRINSIC (uint16x2_t, psrl_s_u16x2, uint16x2_t, unsigned)
+CREATE_RVP_INTRINSIC (int8x4_t, psra_s_i8x4, int8x4_t, unsigned)
+CREATE_RVP_INTRINSIC (int16x2_t, psra_s_i16x2, int16x2_t, unsigned)
+CREATE_RVP_INTRINSIC (uint8x8_t, psll_s_u8x8, uint8x8_t, unsigned)
+CREATE_RVP_INTRINSIC (int8x8_t, psll_s_i8x8, int8x8_t, unsigned)
+CREATE_RVP_INTRINSIC (uint16x4_t, psll_s_u16x4, uint16x4_t, unsigned)
+CREATE_RVP_INTRINSIC (int16x4_t, psll_s_i16x4, int16x4_t, unsigned)
+CREATE_RVP_INTRINSIC (uint32x2_t, psll_s_u32x2, uint32x2_t, unsigned)
+CREATE_RVP_INTRINSIC (int32x2_t, psll_s_i32x2, int32x2_t, unsigned)
+CREATE_RVP_INTRINSIC (uint8x8_t, psrl_s_u8x8, uint8x8_t, unsigned)
+CREATE_RVP_INTRINSIC (uint16x4_t, psrl_s_u16x4, uint16x4_t, unsigned)
+CREATE_RVP_INTRINSIC (uint32x2_t, psrl_s_u32x2, uint32x2_t, unsigned)
+CREATE_RVP_INTRINSIC (int8x8_t, psra_s_i8x8, int8x8_t, unsigned)
+CREATE_RVP_INTRINSIC (int16x4_t, psra_s_i16x4, int16x4_t, unsigned)
+CREATE_RVP_INTRINSIC (int32x2_t, psra_s_i32x2, int32x2_t, unsigned)
 
 /* Packed Saturating and Rounding Shifts.  */
 CREATE_RVP_INTRINSIC (int16x2_t, pssha_s_i16x2, int16x2_t, int)
@@ -827,14 +878,14 @@ CREATE_RVP_INTRINSIC (uint16x4_t, psshlr_s_u16x4, uint16x4_t, int)
 CREATE_RVP_INTRINSIC (uint32x2_t, psshlr_s_u32x2, uint32x2_t, int)
 
 /* Packed Pair.  */
-CREATE_RVP_INTRINSIC (uint8x4_t, ppaire_u8x4, uint8x4_t, uint8x4_t)
-CREATE_RVP_INTRINSIC (int8x4_t, ppaire_i8x4, int8x4_t, int8x4_t)
-CREATE_RVP_INTRINSIC (uint8x4_t, ppaireo_u8x4, uint8x4_t, uint8x4_t)
-CREATE_RVP_INTRINSIC (int8x4_t, ppaireo_i8x4, int8x4_t, int8x4_t)
-CREATE_RVP_INTRINSIC (uint8x4_t, ppairoe_u8x4, uint8x4_t, uint8x4_t)
-CREATE_RVP_INTRINSIC (int8x4_t, ppairoe_i8x4, int8x4_t, int8x4_t)
-CREATE_RVP_INTRINSIC (uint8x4_t, ppairo_u8x4, uint8x4_t, uint8x4_t)
-CREATE_RVP_INTRINSIC (int8x4_t, ppairo_i8x4, int8x4_t, int8x4_t)
+RVP_PAIR_OP (ppaire_i8x4, int8x4_t, 0, 0)
+RVP_PAIR_OP (ppaire_u8x4, uint8x4_t, 0, 0)
+RVP_PAIR_OP (ppairo_i8x4, int8x4_t, 1, 1)
+RVP_PAIR_OP (ppairo_u8x4, uint8x4_t, 1, 1)
+RVP_PAIR_OP (ppaireo_i8x4, int8x4_t, 0, 1)
+RVP_PAIR_OP (ppaireo_u8x4, uint8x4_t, 0, 1)
+RVP_PAIR_OP (ppairoe_i8x4, int8x4_t, 1, 0)
+RVP_PAIR_OP (ppairoe_u8x4, uint8x4_t, 1, 0)
 CREATE_RVP_INTRINSIC (uint16x2_t, ppaire_u16x2, uint16x2_t, uint16x2_t)
 CREATE_RVP_INTRINSIC (int16x2_t, ppaire_i16x2, int16x2_t, int16x2_t)
 CREATE_RVP_INTRINSIC (uint16x2_t, ppaireo_u16x2, uint16x2_t, uint16x2_t)
@@ -843,22 +894,22 @@ CREATE_RVP_INTRINSIC (uint16x2_t, ppairoe_u16x2, uint16x2_t, uint16x2_t)
 CREATE_RVP_INTRINSIC (int16x2_t, ppairoe_i16x2, int16x2_t, int16x2_t)
 CREATE_RVP_INTRINSIC (uint16x2_t, ppairo_u16x2, uint16x2_t, uint16x2_t)
 CREATE_RVP_INTRINSIC (int16x2_t, ppairo_i16x2, int16x2_t, int16x2_t)
-CREATE_RVP_INTRINSIC (uint8x8_t, ppaire_u8x8, uint8x8_t, uint8x8_t)
-CREATE_RVP_INTRINSIC (int8x8_t, ppaire_i8x8, int8x8_t, int8x8_t)
-CREATE_RVP_INTRINSIC (uint8x8_t, ppaireo_u8x8, uint8x8_t, uint8x8_t)
-CREATE_RVP_INTRINSIC (int8x8_t, ppaireo_i8x8, int8x8_t, int8x8_t)
-CREATE_RVP_INTRINSIC (uint8x8_t, ppairoe_u8x8, uint8x8_t, uint8x8_t)
-CREATE_RVP_INTRINSIC (int8x8_t, ppairoe_i8x8, int8x8_t, int8x8_t)
-CREATE_RVP_INTRINSIC (uint8x8_t, ppairo_u8x8, uint8x8_t, uint8x8_t)
-CREATE_RVP_INTRINSIC (int8x8_t, ppairo_i8x8, int8x8_t, int8x8_t)
-CREATE_RVP_INTRINSIC (uint16x4_t, ppaire_u16x4, uint16x4_t, uint16x4_t)
-CREATE_RVP_INTRINSIC (int16x4_t, ppaire_i16x4, int16x4_t, int16x4_t)
-CREATE_RVP_INTRINSIC (uint16x4_t, ppaireo_u16x4, uint16x4_t, uint16x4_t)
-CREATE_RVP_INTRINSIC (int16x4_t, ppaireo_i16x4, int16x4_t, int16x4_t)
-CREATE_RVP_INTRINSIC (uint16x4_t, ppairoe_u16x4, uint16x4_t, uint16x4_t)
-CREATE_RVP_INTRINSIC (int16x4_t, ppairoe_i16x4, int16x4_t, int16x4_t)
-CREATE_RVP_INTRINSIC (uint16x4_t, ppairo_u16x4, uint16x4_t, uint16x4_t)
-CREATE_RVP_INTRINSIC (int16x4_t, ppairo_i16x4, int16x4_t, int16x4_t)
+RVP_PAIR8_EE (ppaire_i8x8, int8x8_t)
+RVP_PAIR8_EE (ppaire_u8x8, uint8x8_t)
+RVP_PAIR8_OO (ppairo_i8x8, int8x8_t)
+RVP_PAIR8_OO (ppairo_u8x8, uint8x8_t)
+RVP_PAIR8_EO (ppaireo_i8x8, int8x8_t)
+RVP_PAIR8_EO (ppaireo_u8x8, uint8x8_t)
+RVP_PAIR8_OE (ppairoe_i8x8, int8x8_t)
+RVP_PAIR8_OE (ppairoe_u8x8, uint8x8_t)
+RVP_PAIR4_EE (ppaire_i16x4, int16x4_t)
+RVP_PAIR4_EE (ppaire_u16x4, uint16x4_t)
+RVP_PAIR4_OO (ppairo_i16x4, int16x4_t)
+RVP_PAIR4_OO (ppairo_u16x4, uint16x4_t)
+RVP_PAIR4_EO (ppaireo_i16x4, int16x4_t)
+RVP_PAIR4_EO (ppaireo_u16x4, uint16x4_t)
+RVP_PAIR4_OE (ppairoe_i16x4, int16x4_t)
+RVP_PAIR4_OE (ppairoe_u16x4, uint16x4_t)
 
 CREATE_RVP_INTRINSIC (uint32x2_t, ppaire_u32x2, uint32x2_t, uint32x2_t)
 CREATE_RVP_INTRINSIC (int32x2_t, ppaire_i32x2, int32x2_t, int32x2_t)
@@ -1327,9 +1378,9 @@ CREATE_RVP_INTRINSIC (int32x2_t, prev_i32x2, int32x2_t)
 CREATE_RVP_INTRINSIC (uint32x2_t, prev_u32x2, uint32x2_t)
 
 /* Packed Multiply High.  */
-CREATE_RVP_INTRINSIC (int16x2_t, pmulh_i16x2, int16x2_t, int16x2_t)
+RVP_MULH_OP (pmulh_i16x2, int16x2_t, int32_t, *)
+RVP_MULH_OP (pmulhu_u16x2, uint16x2_t, uint32_t, *)
 CREATE_RVP_INTRINSIC (int16x2_t, pmulhr_i16x2, int16x2_t, int16x2_t)
-CREATE_RVP_INTRINSIC (uint16x2_t, pmulhu_u16x2, uint16x2_t, uint16x2_t)
 CREATE_RVP_INTRINSIC (uint16x2_t, pmulhru_u16x2, uint16x2_t, uint16x2_t)
 CREATE_RVP_INTRINSIC (int16x2_t, pmulhsu_i16x2, int16x2_t, uint16x2_t)
 CREATE_RVP_INTRINSIC (int16x2_t, pmulhrsu_i16x2, int16x2_t, uint16x2_t)

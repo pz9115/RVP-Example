@@ -646,14 +646,6 @@
 #define HAVE_riscv_pnclipup_u16x4_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_pnclipp_i32x2_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_pnclipup_u32x2_rv64 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_riscv_ppaire_u8x4 (TARGET_RVP)
-#define HAVE_riscv_ppaire_i8x4 (TARGET_RVP)
-#define HAVE_riscv_ppaireo_u8x4 (TARGET_RVP)
-#define HAVE_riscv_ppaireo_i8x4 (TARGET_RVP)
-#define HAVE_riscv_ppairoe_u8x4 (TARGET_RVP)
-#define HAVE_riscv_ppairoe_i8x4 (TARGET_RVP)
-#define HAVE_riscv_ppairo_u8x4 (TARGET_RVP)
-#define HAVE_riscv_ppairo_i8x4 (TARGET_RVP)
 #define HAVE_riscv_ppaire_u16x2_rv32 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_riscv_ppaire_u16x2_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_ppaire_i16x2_rv32 (TARGET_RVP && !TARGET_64BIT)
@@ -707,9 +699,9 @@
 #define HAVE_riscv_prev_16x4_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_prev_32x2_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_pwcvt_i16x4_rv32 (TARGET_RVP && !TARGET_64BIT)
-#define HAVE_riscv_pwcvt_i16x4_zip_rv64 (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_pwcvt_i16x4_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_pwcvt_i32x2_rv32 (TARGET_RVP && !TARGET_64BIT)
-#define HAVE_riscv_pwcvt_i32x2_zip_rv64 (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_pwcvt_i32x2_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_pwcvtu_u16x4_rv32 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_riscv_pwcvtu_u16x4_rv64 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_pwcvtu_u32x2_rv32 (TARGET_RVP && !TARGET_64BIT)
@@ -30205,6 +30197,10 @@
 #define HAVE_riscv_nds_ffmismdi (TARGET_64BIT)
 #define HAVE_riscv_nds_flmismsi 1
 #define HAVE_riscv_nds_flmismdi (TARGET_64BIT)
+#define HAVE_rvp_ssaddsi3 (TARGET_RVP)
+#define HAVE_rvp_usaddsi3 (TARGET_RVP)
+#define HAVE_rvp_sssubsi3 (TARGET_RVP)
+#define HAVE_rvp_ussubsi3 (TARGET_RVP)
 #define HAVE_addpv4qi3 (TARGET_RVP)
 #define HAVE_ssaddpv4qi3 (TARGET_RVP)
 #define HAVE_usaddpv4qi3 (TARGET_RVP)
@@ -30237,8 +30233,8 @@
 #define HAVE_gtupv2hi3 (TARGET_RVP)
 #define HAVE_negpv4qi2 (TARGET_RVP)
 #define HAVE_negpv2hi2 (TARGET_RVP)
-#define HAVE_mulpv4hi3 (TARGET_RVP && !TARGET_64BIT)
-#define HAVE_mulpv2si3 (TARGET_RVP && !TARGET_64BIT)
+#define HAVE_mulpv4hi3 (TARGET_RVP && (!TARGET_64BIT || can_create_pseudo_p ()))
+#define HAVE_mulpv2si3 (TARGET_RVP && (!TARGET_64BIT || can_create_pseudo_p ()))
 #define HAVE_mulpv2hi3 (TARGET_RVP && !TARGET_64BIT && can_create_pseudo_p ())
 #define HAVE_addpv8qi3 (TARGET_RVP)
 #define HAVE_ssaddpv8qi3 (TARGET_RVP)
@@ -30324,41 +30320,6 @@
 #define HAVE_usmulhisi3 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_mul_h11 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_mulu_h11 (TARGET_RVP && !TARGET_64BIT)
-#define HAVE_avgpv4qi3_floor (TARGET_RVP)
-#define HAVE_avg_subpv4qi3_floor (TARGET_RVP)
-#define HAVE_avgpv2hi3_floor (TARGET_RVP)
-#define HAVE_avg_subpv2hi3_floor (TARGET_RVP)
-#define HAVE_avgpv8qi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_avg_subpv8qi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_avgpv4hi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_avg_subpv4hi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_avgpv2si3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_avg_subpv2si3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_uavgpv4qi3_floor (TARGET_RVP)
-#define HAVE_uavg_subpv4qi3_floor (TARGET_RVP)
-#define HAVE_uavgpv2hi3_floor (TARGET_RVP)
-#define HAVE_uavg_subpv2hi3_floor (TARGET_RVP)
-#define HAVE_uavgpv8qi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_uavg_subpv8qi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_uavgpv4hi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_uavg_subpv4hi3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_uavgpv2si3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_uavg_subpv2si3_floor ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_andpv4qi3 (TARGET_RVP)
-#define HAVE_iorpv4qi3 (TARGET_RVP)
-#define HAVE_xorpv4qi3 (TARGET_RVP)
-#define HAVE_andpv2hi3 (TARGET_RVP)
-#define HAVE_iorpv2hi3 (TARGET_RVP)
-#define HAVE_xorpv2hi3 (TARGET_RVP)
-#define HAVE_andpv8qi3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_iorpv8qi3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_xorpv8qi3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_andpv4hi3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_iorpv4hi3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_xorpv4hi3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_andpv2si3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_iorpv2si3 (TARGET_RVP && TARGET_64BIT)
-#define HAVE_xorpv2si3 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_andpv8qi3_rv32 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_iorpv8qi3_rv32 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_xorpv8qi3_rv32 (TARGET_RVP && !TARGET_64BIT)
@@ -30378,21 +30339,37 @@
 #define HAVE_vec_duplicatepv8qi (TARGET_RVP)
 #define HAVE_vec_duplicatepv4hi (TARGET_RVP)
 #define HAVE_vec_duplicatepv2si (TARGET_RVP)
+#define HAVE_riscv_bswaphi2 (TARGET_RVP)
+#define HAVE_riscv_bswap16_pv4qi (TARGET_RVP)
+#define HAVE_riscv_bswap16_pv8qi (TARGET_RVP)
+#define HAVE_riscv_bswap32_pv8qi (TARGET_RVP)
 #define HAVE_vec_setv2hi_internal (TARGET_RVP)
 #define HAVE_vec_setv2si_internal (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_p_pack_byteshi (TARGET_RVP)
+#define HAVE_riscv_p_pack_halfwordssi (TARGET_RVP && TARGET_64BIT)
 #define HAVE_ppaire_concatpv2hi (TARGET_RVP)
+#define HAVE_pack_concatpv2si (TARGET_RVP && TARGET_64BIT)
 #define HAVE_ppaireo_concatpv2hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
 #define HAVE_ppairob_mergepv4qi (TARGET_RVP)
-#define HAVE_riscv_zip8p_pv4qi (TARGET_RVP)
 #define HAVE_mulhisi3 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_umulhisi3 (TARGET_RVP && !TARGET_64BIT)
+#define HAVE_riscv_p_mhacc_pv2si (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_p_mhaccu_pv2si (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_p_mhaccsu_pv2si (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_p_mhracc_pv2si (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_p_mhraccu_pv2si (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_p_mhraccsu_pv2si (TARGET_RVP && TARGET_64BIT)
 #define HAVE_sstruncpv4hipv4qi2 (TARGET_RVP)
 #define HAVE_ustruncpv4hipv4qi2 (TARGET_RVP)
 #define HAVE_sstruncpv2sipv2hi2 (TARGET_RVP)
 #define HAVE_ustruncpv2sipv2hi2 (TARGET_RVP)
+#define HAVE_riscv_p_vec_pack_ssat_pv4hi (TARGET_RVP && TARGET_64BIT && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_riscv_p_vec_pack_ssat_pv2si (TARGET_RVP && TARGET_64BIT && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
 #define HAVE_truncpv4hipv4qi2 (TARGET_RVP)
 #define HAVE_truncpv2sipv2hi2 (TARGET_RVP)
 #define HAVE_riscv_pncvth_b (TARGET_RVP)
+#define HAVE_riscv_p_pack_trunc_pv2hi (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR \
+   && can_create_pseudo_p ())
 #define HAVE_ssabsqi2 (TARGET_RVP)
 #define HAVE_ssabshi2 (TARGET_RVP)
 #define HAVE_ssabspv4qi2 (TARGET_RVP)
@@ -30415,20 +30392,20 @@
 #define HAVE_uabdpv4hi3 (TARGET_RVP)
 #define HAVE_abssi2 (TARGET_RVP)
 #define HAVE_absdi2 ((TARGET_RVP) && (TARGET_64BIT))
-#define HAVE_extendpv4qipv4hi2 (TARGET_RVP && !TARGET_64BIT)
-#define HAVE_zero_extendpv4qipv4hi2 (TARGET_RVP && !TARGET_64BIT)
-#define HAVE_extendpv2hipv2si2 (TARGET_RVP && !TARGET_64BIT)
-#define HAVE_zero_extendpv2hipv2si2 (TARGET_RVP && !TARGET_64BIT)
+#define HAVE_riscv_p_scalar_uabdhisi ((TARGET_RVP && !TARGET_BIG_ENDIAN) && (!TARGET_64BIT))
+#define HAVE_riscv_p_scalar_uabdhidi ((TARGET_RVP && !TARGET_BIG_ENDIAN) && (TARGET_64BIT))
+#define HAVE_riscv_p_scalar_uabdaqisi ((TARGET_RVP && !TARGET_BIG_ENDIAN) && (!TARGET_64BIT))
+#define HAVE_riscv_p_scalar_uabdaqidi ((TARGET_RVP && !TARGET_BIG_ENDIAN) && (TARGET_64BIT))
 #define HAVE_psextqihi_2 (TARGET_RVP)
 #define HAVE_addptrsi3 (!TARGET_64BIT)
 #define HAVE_addptrdi3 (TARGET_64BIT)
 #define HAVE_addsi3 1
-#define HAVE_adddi3 (TARGET_64BIT || TARGET_RVP)
+#define HAVE_adddi3 (TARGET_64BIT || (TARGET_RVP && !TARGET_BIG_ENDIAN))
 #define HAVE_addvsi4 1
 #define HAVE_addvdi4 (TARGET_64BIT)
 #define HAVE_uaddvsi4 1
 #define HAVE_uaddvdi4 (TARGET_64BIT)
-#define HAVE_subdi3 (TARGET_64BIT || TARGET_RVP)
+#define HAVE_subdi3 (TARGET_64BIT || (TARGET_RVP && !TARGET_BIG_ENDIAN))
 #define HAVE_subsi3 1
 #define HAVE_subvsi4 1
 #define HAVE_subvdi4 (TARGET_64BIT)
@@ -30463,13 +30440,13 @@
 #define HAVE_trunchfbf2 (TARGET_ZFBFMIN)
 #define HAVE_truncdfbf2 (TARGET_ZFBFMIN)
 #define HAVE_trunctfbf2 (TARGET_ZFBFMIN)
-#define HAVE_zero_extendsidi2 (TARGET_64BIT || TARGET_RVP)
+#define HAVE_zero_extendsidi2 (TARGET_64BIT || (TARGET_RVP && !TARGET_BIG_ENDIAN))
 #define HAVE_zero_extendhisi2 1
 #define HAVE_zero_extendhidi2 (TARGET_64BIT)
 #define HAVE_zero_extendqihi2 1
 #define HAVE_zero_extendqisi2 1
 #define HAVE_zero_extendqidi2 (TARGET_64BIT)
-#define HAVE_extendsidi2 (TARGET_64BIT || TARGET_RVP)
+#define HAVE_extendsidi2 (TARGET_64BIT || (TARGET_RVP && !TARGET_BIG_ENDIAN))
 #define HAVE_extendqihi2 1
 #define HAVE_extendqisi2 1
 #define HAVE_extendqidi2 (TARGET_64BIT)
@@ -30709,7 +30686,7 @@
 #define HAVE_rotlsi3 (TARGET_ZBB || TARGET_ZBKB)
 #define HAVE_bswapdi2 (TARGET_64BIT && (TARGET_ZBB || TARGET_XTHEADBB || TARGET_ZBKB))
 #define HAVE_bswapsi2 (TARGET_ZBB || TARGET_ZBKB || TARGET_XTHEADBB)
-#define HAVE_bswaphi2 (TARGET_ZBB)
+#define HAVE_bswaphi2 (TARGET_ZBB || TARGET_RVP)
 #define HAVE_smindi3 (TARGET_64BIT && TARGET_ZBB)
 #define HAVE_umindi3 (TARGET_64BIT && TARGET_ZBB)
 #define HAVE_smaxdi3 (TARGET_64BIT && TARGET_ZBB)
@@ -30817,6 +30794,8 @@
 #define HAVE_riscv_pwsubau_u16x4 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_riscv_pwsubau_u32x2 (TARGET_RVP && !TARGET_64BIT)
 #define HAVE_riscv_cls_32_p (TARGET_RVP)
+#define HAVE_clrsbsi2 (TARGET_RVP)
+#define HAVE_clrsbdi2 (TARGET_RVP && TARGET_64BIT)
 #define HAVE_riscv_rev_32_p (TARGET_RVP)
 #define HAVE_riscv_slx_32_p (TARGET_RVP)
 #define HAVE_riscv_slx_64_p (TARGET_RVP && TARGET_64BIT)
@@ -30845,6 +30824,21 @@
 #define HAVE_riscv_pusati_u32x2 (TARGET_RVP)
 #define HAVE_riscv_psati_i16x4 (TARGET_RVP)
 #define HAVE_riscv_psati_i32x2 (TARGET_RVP)
+#define HAVE_riscv_psll_pv4qi (TARGET_RVP)
+#define HAVE_riscv_psrl_pv4qi (TARGET_RVP)
+#define HAVE_riscv_psra_pv4qi (TARGET_RVP)
+#define HAVE_riscv_psll_pv2hi (TARGET_RVP)
+#define HAVE_riscv_psrl_pv2hi (TARGET_RVP)
+#define HAVE_riscv_psra_pv2hi (TARGET_RVP)
+#define HAVE_riscv_psll_pv8qi (TARGET_RVP)
+#define HAVE_riscv_psrl_pv8qi (TARGET_RVP)
+#define HAVE_riscv_psra_pv8qi (TARGET_RVP)
+#define HAVE_riscv_psll_pv4hi (TARGET_RVP)
+#define HAVE_riscv_psrl_pv4hi (TARGET_RVP)
+#define HAVE_riscv_psra_pv4hi (TARGET_RVP)
+#define HAVE_riscv_psll_pv2si (TARGET_RVP)
+#define HAVE_riscv_psrl_pv2si (TARGET_RVP)
+#define HAVE_riscv_psra_pv2si (TARGET_RVP)
 #define HAVE_riscv_ssha_i32 (TARGET_RVP)
 #define HAVE_riscv_sshar_i32 (TARGET_RVP)
 #define HAVE_riscv_sshl_u32 (TARGET_RVP)
@@ -45483,11 +45477,53 @@
 #define HAVE_pred_vclmulhv256di_scalar ((TARGET_ZVBC) && (riscv_vector::vls_mode_valid_p (V256DImode) && TARGET_VECTOR_ELEN_64 && TARGET_MIN_VLEN >= 2048))
 #define HAVE_pred_vclmulv512di_scalar ((TARGET_ZVBC) && (riscv_vector::vls_mode_valid_p (V512DImode) && TARGET_VECTOR_ELEN_64 && TARGET_MIN_VLEN >= 4096))
 #define HAVE_pred_vclmulhv512di_scalar ((TARGET_ZVBC) && (riscv_vector::vls_mode_valid_p (V512DImode) && TARGET_VECTOR_ELEN_64 && TARGET_MIN_VLEN >= 4096))
+#define HAVE_movpv1di (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_movmisalignpv1di (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_initpv1didi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_duplicatepv1di (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_extractpv1didi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_reduc_plus_scal_pv1di (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_addpv1di3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
 #define HAVE_movpv4qi (TARGET_RVP)
 #define HAVE_movpv2hi (TARGET_RVP)
 #define HAVE_movpv8qi (TARGET_RVP)
 #define HAVE_movpv4hi (TARGET_RVP)
 #define HAVE_movpv2si (TARGET_RVP)
+#define HAVE_movmisalignpv4qi (TARGET_RVP)
+#define HAVE_movmisalignpv2hi (TARGET_RVP)
+#define HAVE_movmisalignpv8qi (TARGET_RVP)
+#define HAVE_movmisalignpv4hi (TARGET_RVP)
+#define HAVE_movmisalignpv2si (TARGET_RVP)
+#define HAVE_ssmulhshi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhrshi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhssi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhrssi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhspv2hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhrspv2hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhspv4hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhrspv4hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhspv2si3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_ssmulhrspv2si3 (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_avgpv4qi3_floor (TARGET_RVP)
+#define HAVE_avg_subpv4qi3_floor (TARGET_RVP)
+#define HAVE_uavgpv4qi3_floor (TARGET_RVP)
+#define HAVE_uavg_subpv4qi3_floor (TARGET_RVP)
+#define HAVE_avgpv2hi3_floor (TARGET_RVP)
+#define HAVE_avg_subpv2hi3_floor (TARGET_RVP)
+#define HAVE_uavgpv2hi3_floor (TARGET_RVP)
+#define HAVE_uavg_subpv2hi3_floor (TARGET_RVP)
+#define HAVE_avgpv8qi3_floor (TARGET_RVP)
+#define HAVE_avg_subpv8qi3_floor (TARGET_RVP)
+#define HAVE_uavgpv8qi3_floor (TARGET_RVP)
+#define HAVE_uavg_subpv8qi3_floor (TARGET_RVP)
+#define HAVE_avgpv4hi3_floor (TARGET_RVP)
+#define HAVE_avg_subpv4hi3_floor (TARGET_RVP)
+#define HAVE_uavgpv4hi3_floor (TARGET_RVP)
+#define HAVE_uavg_subpv4hi3_floor (TARGET_RVP)
+#define HAVE_avgpv2si3_floor (TARGET_RVP)
+#define HAVE_avg_subpv2si3_floor (TARGET_RVP)
+#define HAVE_uavgpv2si3_floor (TARGET_RVP)
+#define HAVE_uavg_subpv2si3_floor (TARGET_RVP)
 #define HAVE_vec_cmppv4qipv4qi (TARGET_RVP)
 #define HAVE_vec_cmppv2hipv2hi (TARGET_RVP)
 #define HAVE_vec_cmppv8qipv8qi (TARGET_RVP)
@@ -45503,11 +45539,89 @@
 #define HAVE_vcond_mask_pv8qipv8qi (TARGET_RVP)
 #define HAVE_vcond_mask_pv4hipv4hi (TARGET_RVP)
 #define HAVE_vcond_mask_pv2sipv2si (TARGET_RVP)
+#define HAVE_andpv4qi3 (TARGET_RVP)
+#define HAVE_iorpv4qi3 (TARGET_RVP)
+#define HAVE_xorpv4qi3 (TARGET_RVP)
+#define HAVE_andpv2hi3 (TARGET_RVP)
+#define HAVE_iorpv2hi3 (TARGET_RVP)
+#define HAVE_xorpv2hi3 (TARGET_RVP)
+#define HAVE_andpv8qi3 (TARGET_RVP)
+#define HAVE_iorpv8qi3 (TARGET_RVP)
+#define HAVE_xorpv8qi3 (TARGET_RVP)
+#define HAVE_andpv4hi3 (TARGET_RVP)
+#define HAVE_iorpv4hi3 (TARGET_RVP)
+#define HAVE_xorpv4hi3 (TARGET_RVP)
+#define HAVE_andpv2si3 (TARGET_RVP)
+#define HAVE_iorpv2si3 (TARGET_RVP)
+#define HAVE_xorpv2si3 (TARGET_RVP)
+#define HAVE_vec_initpv4qiqi (TARGET_RVP)
+#define HAVE_vec_initpv2hihi (TARGET_RVP)
+#define HAVE_vec_initpv8qiqi (TARGET_RVP)
+#define HAVE_vec_initpv4hihi (TARGET_RVP)
+#define HAVE_vec_initpv2sisi (TARGET_RVP)
 #define HAVE_vec_setpv2hi (TARGET_RVP)
 #define HAVE_vec_setpv2si (TARGET_RVP && TARGET_64BIT)
+#define HAVE_riscv_zip8p_pv4qi (TARGET_RVP)
+#define HAVE_vec_pack_ssat_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_vec_pack_ssat_pv2si (TARGET_RVP && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
+#define HAVE_vec_pack_ssat_pv2hi (TARGET_RVP && !TARGET_64BIT && !TARGET_BIG_ENDIAN && !TARGET_VECTOR)
 #define HAVE_vec_pack_trunc_pv2hi (TARGET_RVP)
-#define HAVE_maddsidi4 (TARGET_RVP)
-#define HAVE_umaddsidi4 (TARGET_RVP)
+#define HAVE_cadd90pv2hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_cadd270pv2hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_cadd90pv4hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_cadd270pv4hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_cadd90pv2si3 ((TARGET_RVP && !TARGET_BIG_ENDIAN) && (TARGET_64BIT))
+#define HAVE_cadd270pv2si3 ((TARGET_RVP && !TARGET_BIG_ENDIAN) && (TARGET_64BIT))
+#define HAVE_maddsidi4 (TARGET_RVP && (TARGET_64BIT || !TARGET_BIG_ENDIAN))
+#define HAVE_umaddsidi4 (TARGET_RVP && (TARGET_64BIT || !TARGET_BIG_ENDIAN))
+#define HAVE_extendpv4qipv4hi2 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_zero_extendpv4qipv4hi2 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_extendpv2hipv2si2 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_zero_extendpv2hipv2si2 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacks_lo_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacku_lo_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacks_lo_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacku_lo_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacks_hi_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacku_hi_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacks_hi_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_unpacku_hi_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_pack_trunc_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_pack_trunc_pv2si (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_smult_lo_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_umult_lo_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_smult_lo_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_umult_lo_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_smult_hi_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_umult_hi_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_smult_hi_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_vec_widen_umult_hi_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_reduc_plus_scal_pv4qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_reduc_plus_scal_pv2hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_reduc_plus_scal_pv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_reduc_plus_scal_pv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_reduc_plus_scal_pv2si (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_widen_ssumpv2sipv8qi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_widen_ssumpv2sipv4hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_widen_usumpv2sipv8qi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_widen_usumpv2sipv4hi3 (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_sdot_prodpv2sipv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_sdot_prodpv2sipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_udot_prodpv2sipv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_udot_prodpv2sipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_usdot_prodpv2sipv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_usdot_prodpv2sipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_usadpv2sipv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_usadpv1dipv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_usadpv2sipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_usadpv1dipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_ssadpv2sipv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_ssadpv1dipv8qi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_ssadpv2sipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_ssadpv1dipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_sdot_prodpv1dipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_udot_prodpv1dipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
+#define HAVE_usdot_prodpv1dipv4hi (TARGET_RVP && !TARGET_BIG_ENDIAN)
 extern rtx        gen_addsf3                                         (rtx, rtx, rtx);
 extern rtx        gen_adddf3                                         (rtx, rtx, rtx);
 extern rtx        gen_addhf3                                         (rtx, rtx, rtx);
@@ -46153,14 +46267,6 @@ extern rtx        gen_riscv_pnclipp_i16x4_rv64                       (rtx, rtx, 
 extern rtx        gen_riscv_pnclipup_u16x4_rv64                      (rtx, rtx, rtx);
 extern rtx        gen_riscv_pnclipp_i32x2_rv64                       (rtx, rtx, rtx);
 extern rtx        gen_riscv_pnclipup_u32x2_rv64                      (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppaire_u8x4                              (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppaire_i8x4                              (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppaireo_u8x4                             (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppaireo_i8x4                             (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppairoe_u8x4                             (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppairoe_i8x4                             (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppairo_u8x4                              (rtx, rtx, rtx);
-extern rtx        gen_riscv_ppairo_i8x4                              (rtx, rtx, rtx);
 extern rtx        gen_riscv_ppaire_u16x2_rv32                        (rtx, rtx, rtx);
 extern rtx        gen_riscv_ppaire_u16x2_rv64                        (rtx, rtx, rtx);
 extern rtx        gen_riscv_ppaire_i16x2_rv32                        (rtx, rtx, rtx);
@@ -46214,9 +46320,9 @@ extern rtx        gen_riscv_prev_8x8_rv64                            (rtx, rtx);
 extern rtx        gen_riscv_prev_16x4_rv64                           (rtx, rtx);
 extern rtx        gen_riscv_prev_32x2_rv64                           (rtx, rtx);
 extern rtx        gen_riscv_pwcvt_i16x4_rv32                         (rtx, rtx);
-extern rtx        gen_riscv_pwcvt_i16x4_zip_rv64                     (rtx, rtx);
+extern rtx        gen_riscv_pwcvt_i16x4_rv64                         (rtx, rtx);
 extern rtx        gen_riscv_pwcvt_i32x2_rv32                         (rtx, rtx);
-extern rtx        gen_riscv_pwcvt_i32x2_zip_rv64                     (rtx, rtx);
+extern rtx        gen_riscv_pwcvt_i32x2_rv64                         (rtx, rtx);
 extern rtx        gen_riscv_pwcvtu_u16x4_rv32                        (rtx, rtx);
 extern rtx        gen_riscv_pwcvtu_u16x4_rv64                        (rtx, rtx);
 extern rtx        gen_riscv_pwcvtu_u32x2_rv32                        (rtx, rtx);
@@ -76131,6 +76237,10 @@ extern rtx        gen_riscv_nds_ffmismsi                             (rtx, rtx, 
 extern rtx        gen_riscv_nds_ffmismdi                             (rtx, rtx, rtx);
 extern rtx        gen_riscv_nds_flmismsi                             (rtx, rtx, rtx);
 extern rtx        gen_riscv_nds_flmismdi                             (rtx, rtx, rtx);
+extern rtx        gen_rvp_ssaddsi3                                   (rtx, rtx, rtx);
+extern rtx        gen_rvp_usaddsi3                                   (rtx, rtx, rtx);
+extern rtx        gen_rvp_sssubsi3                                   (rtx, rtx, rtx);
+extern rtx        gen_rvp_ussubsi3                                   (rtx, rtx, rtx);
 extern rtx        gen_addpv4qi3                                      (rtx, rtx, rtx);
 extern rtx        gen_ssaddpv4qi3                                    (rtx, rtx, rtx);
 extern rtx        gen_usaddpv4qi3                                    (rtx, rtx, rtx);
@@ -76250,41 +76360,6 @@ extern rtx        gen_umacc_w11                                      (rtx, rtx, 
 extern rtx        gen_usmulhisi3                                     (rtx, rtx, rtx);
 extern rtx        gen_mul_h11                                        (rtx, rtx, rtx);
 extern rtx        gen_mulu_h11                                       (rtx, rtx, rtx);
-extern rtx        gen_avgpv4qi3_floor                                (rtx, rtx, rtx);
-extern rtx        gen_avg_subpv4qi3_floor                            (rtx, rtx, rtx);
-extern rtx        gen_avgpv2hi3_floor                                (rtx, rtx, rtx);
-extern rtx        gen_avg_subpv2hi3_floor                            (rtx, rtx, rtx);
-extern rtx        gen_avgpv8qi3_floor                                (rtx, rtx, rtx);
-extern rtx        gen_avg_subpv8qi3_floor                            (rtx, rtx, rtx);
-extern rtx        gen_avgpv4hi3_floor                                (rtx, rtx, rtx);
-extern rtx        gen_avg_subpv4hi3_floor                            (rtx, rtx, rtx);
-extern rtx        gen_avgpv2si3_floor                                (rtx, rtx, rtx);
-extern rtx        gen_avg_subpv2si3_floor                            (rtx, rtx, rtx);
-extern rtx        gen_uavgpv4qi3_floor                               (rtx, rtx, rtx);
-extern rtx        gen_uavg_subpv4qi3_floor                           (rtx, rtx, rtx);
-extern rtx        gen_uavgpv2hi3_floor                               (rtx, rtx, rtx);
-extern rtx        gen_uavg_subpv2hi3_floor                           (rtx, rtx, rtx);
-extern rtx        gen_uavgpv8qi3_floor                               (rtx, rtx, rtx);
-extern rtx        gen_uavg_subpv8qi3_floor                           (rtx, rtx, rtx);
-extern rtx        gen_uavgpv4hi3_floor                               (rtx, rtx, rtx);
-extern rtx        gen_uavg_subpv4hi3_floor                           (rtx, rtx, rtx);
-extern rtx        gen_uavgpv2si3_floor                               (rtx, rtx, rtx);
-extern rtx        gen_uavg_subpv2si3_floor                           (rtx, rtx, rtx);
-extern rtx        gen_andpv4qi3                                      (rtx, rtx, rtx);
-extern rtx        gen_iorpv4qi3                                      (rtx, rtx, rtx);
-extern rtx        gen_xorpv4qi3                                      (rtx, rtx, rtx);
-extern rtx        gen_andpv2hi3                                      (rtx, rtx, rtx);
-extern rtx        gen_iorpv2hi3                                      (rtx, rtx, rtx);
-extern rtx        gen_xorpv2hi3                                      (rtx, rtx, rtx);
-extern rtx        gen_andpv8qi3                                      (rtx, rtx, rtx);
-extern rtx        gen_iorpv8qi3                                      (rtx, rtx, rtx);
-extern rtx        gen_xorpv8qi3                                      (rtx, rtx, rtx);
-extern rtx        gen_andpv4hi3                                      (rtx, rtx, rtx);
-extern rtx        gen_iorpv4hi3                                      (rtx, rtx, rtx);
-extern rtx        gen_xorpv4hi3                                      (rtx, rtx, rtx);
-extern rtx        gen_andpv2si3                                      (rtx, rtx, rtx);
-extern rtx        gen_iorpv2si3                                      (rtx, rtx, rtx);
-extern rtx        gen_xorpv2si3                                      (rtx, rtx, rtx);
 extern rtx        gen_andpv8qi3_rv32                                 (rtx, rtx, rtx);
 extern rtx        gen_iorpv8qi3_rv32                                 (rtx, rtx, rtx);
 extern rtx        gen_xorpv8qi3_rv32                                 (rtx, rtx, rtx);
@@ -76304,21 +76379,36 @@ extern rtx        gen_vec_duplicatepv2hi                             (rtx, rtx);
 extern rtx        gen_vec_duplicatepv8qi                             (rtx, rtx);
 extern rtx        gen_vec_duplicatepv4hi                             (rtx, rtx);
 extern rtx        gen_vec_duplicatepv2si                             (rtx, rtx);
+extern rtx        gen_riscv_bswaphi2                                 (rtx, rtx);
+extern rtx        gen_riscv_bswap16_pv4qi                            (rtx, rtx);
+extern rtx        gen_riscv_bswap16_pv8qi                            (rtx, rtx);
+extern rtx        gen_riscv_bswap32_pv8qi                            (rtx, rtx);
 extern rtx        gen_vec_setv2hi_internal                           (rtx, rtx, rtx, rtx);
 extern rtx        gen_vec_setv2si_internal                           (rtx, rtx, rtx, rtx);
+extern rtx        gen_riscv_p_pack_byteshi                           (rtx, rtx, rtx);
+extern rtx        gen_riscv_p_pack_halfwordssi                       (rtx, rtx, rtx);
 extern rtx        gen_ppaire_concatpv2hi                             (rtx, rtx, rtx);
+extern rtx        gen_pack_concatpv2si                               (rtx, rtx, rtx);
 extern rtx        gen_ppaireo_concatpv2hi                            (rtx, rtx, rtx);
 extern rtx        gen_ppairob_mergepv4qi                             (rtx, rtx, rtx);
-extern rtx        gen_riscv_zip8p_pv4qi                              (rtx, rtx, rtx);
 extern rtx        gen_mulhisi3                                       (rtx, rtx, rtx);
 extern rtx        gen_umulhisi3                                      (rtx, rtx, rtx);
+extern rtx        gen_riscv_p_mhacc_pv2si                            (rtx, rtx, rtx, rtx);
+extern rtx        gen_riscv_p_mhaccu_pv2si                           (rtx, rtx, rtx, rtx);
+extern rtx        gen_riscv_p_mhaccsu_pv2si                          (rtx, rtx, rtx, rtx);
+extern rtx        gen_riscv_p_mhracc_pv2si                           (rtx, rtx, rtx, rtx);
+extern rtx        gen_riscv_p_mhraccu_pv2si                          (rtx, rtx, rtx, rtx);
+extern rtx        gen_riscv_p_mhraccsu_pv2si                         (rtx, rtx, rtx, rtx);
 extern rtx        gen_sstruncpv4hipv4qi2                             (rtx, rtx);
 extern rtx        gen_ustruncpv4hipv4qi2                             (rtx, rtx);
 extern rtx        gen_sstruncpv2sipv2hi2                             (rtx, rtx);
 extern rtx        gen_ustruncpv2sipv2hi2                             (rtx, rtx);
+extern rtx        gen_riscv_p_vec_pack_ssat_pv4hi                    (rtx, rtx, rtx);
+extern rtx        gen_riscv_p_vec_pack_ssat_pv2si                    (rtx, rtx, rtx);
 extern rtx        gen_truncpv4hipv4qi2                               (rtx, rtx);
 extern rtx        gen_truncpv2sipv2hi2                               (rtx, rtx);
 extern rtx        gen_riscv_pncvth_b                                 (rtx, rtx);
+extern rtx        gen_riscv_p_pack_trunc_pv2hi                       (rtx, rtx, rtx);
 extern rtx        gen_ssabsqi2                                       (rtx, rtx);
 extern rtx        gen_ssabshi2                                       (rtx, rtx);
 extern rtx        gen_ssabspv4qi2                                    (rtx, rtx);
@@ -76341,10 +76431,10 @@ extern rtx        gen_sabdpv4hi3                                     (rtx, rtx, 
 extern rtx        gen_uabdpv4hi3                                     (rtx, rtx, rtx);
 extern rtx        gen_abssi2                                         (rtx, rtx);
 extern rtx        gen_absdi2                                         (rtx, rtx);
-extern rtx        gen_extendpv4qipv4hi2                              (rtx, rtx);
-extern rtx        gen_zero_extendpv4qipv4hi2                         (rtx, rtx);
-extern rtx        gen_extendpv2hipv2si2                              (rtx, rtx);
-extern rtx        gen_zero_extendpv2hipv2si2                         (rtx, rtx);
+extern rtx        gen_riscv_p_scalar_uabdhisi                        (rtx, rtx, rtx);
+extern rtx        gen_riscv_p_scalar_uabdhidi                        (rtx, rtx, rtx);
+extern rtx        gen_riscv_p_scalar_uabdaqisi                       (rtx, rtx, rtx, rtx);
+extern rtx        gen_riscv_p_scalar_uabdaqidi                       (rtx, rtx, rtx, rtx);
 extern rtx        gen_psextqihi_2                                    (rtx, rtx);
 extern rtx        gen_addptrsi3                                      (rtx, rtx, rtx);
 extern rtx        gen_addptrdi3                                      (rtx, rtx, rtx);
@@ -76731,6 +76821,8 @@ extern rtx        gen_riscv_pwsuba_i32x2                             (rtx, rtx, 
 extern rtx        gen_riscv_pwsubau_u16x4                            (rtx, rtx, rtx, rtx);
 extern rtx        gen_riscv_pwsubau_u32x2                            (rtx, rtx, rtx, rtx);
 extern rtx        gen_riscv_cls_32_p                                 (rtx, rtx);
+extern rtx        gen_clrsbsi2                                       (rtx, rtx);
+extern rtx        gen_clrsbdi2                                       (rtx, rtx);
 extern rtx        gen_riscv_rev_32_p                                 (rtx, rtx);
 extern rtx        gen_riscv_slx_32_p                                 (rtx, rtx, rtx, rtx);
 extern rtx        gen_riscv_slx_64_p                                 (rtx, rtx, rtx, rtx);
@@ -76759,6 +76851,21 @@ extern rtx        gen_riscv_pusati_u16x4                             (rtx, rtx, 
 extern rtx        gen_riscv_pusati_u32x2                             (rtx, rtx, rtx);
 extern rtx        gen_riscv_psati_i16x4                              (rtx, rtx, rtx);
 extern rtx        gen_riscv_psati_i32x2                              (rtx, rtx, rtx);
+extern rtx        gen_riscv_psll_pv4qi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psrl_pv4qi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psra_pv4qi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psll_pv2hi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psrl_pv2hi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psra_pv2hi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psll_pv8qi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psrl_pv8qi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psra_pv8qi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psll_pv4hi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psrl_pv4hi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psra_pv4hi                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psll_pv2si                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psrl_pv2si                               (rtx, rtx, rtx);
+extern rtx        gen_riscv_psra_pv2si                               (rtx, rtx, rtx);
 extern rtx        gen_riscv_ssha_i32                                 (rtx, rtx, rtx);
 extern rtx        gen_riscv_sshar_i32                                (rtx, rtx, rtx);
 extern rtx        gen_riscv_sshl_u32                                 (rtx, rtx, rtx);
@@ -91931,11 +92038,53 @@ extern rtx        gen_pred_vclmulv256di_scalar                       (rtx, rtx, 
 extern rtx        gen_pred_vclmulhv256di_scalar                      (rtx, rtx, rtx, rtx, rtx, rtx, rtx, rtx, rtx);
 extern rtx        gen_pred_vclmulv512di_scalar                       (rtx, rtx, rtx, rtx, rtx, rtx, rtx, rtx, rtx);
 extern rtx        gen_pred_vclmulhv512di_scalar                      (rtx, rtx, rtx, rtx, rtx, rtx, rtx, rtx, rtx);
+extern rtx        gen_movpv1di                                       (rtx, rtx);
+extern rtx        gen_movmisalignpv1di                               (rtx, rtx);
+extern rtx        gen_vec_initpv1didi                                (rtx, rtx);
+extern rtx        gen_vec_duplicatepv1di                             (rtx, rtx);
+extern rtx        gen_vec_extractpv1didi                             (rtx, rtx, rtx);
+extern rtx        gen_reduc_plus_scal_pv1di                          (rtx, rtx);
+extern rtx        gen_addpv1di3                                      (rtx, rtx, rtx);
 extern rtx        gen_movpv4qi                                       (rtx, rtx);
 extern rtx        gen_movpv2hi                                       (rtx, rtx);
 extern rtx        gen_movpv8qi                                       (rtx, rtx);
 extern rtx        gen_movpv4hi                                       (rtx, rtx);
 extern rtx        gen_movpv2si                                       (rtx, rtx);
+extern rtx        gen_movmisalignpv4qi                               (rtx, rtx);
+extern rtx        gen_movmisalignpv2hi                               (rtx, rtx);
+extern rtx        gen_movmisalignpv8qi                               (rtx, rtx);
+extern rtx        gen_movmisalignpv4hi                               (rtx, rtx);
+extern rtx        gen_movmisalignpv2si                               (rtx, rtx);
+extern rtx        gen_ssmulhshi3                                     (rtx, rtx, rtx);
+extern rtx        gen_ssmulhrshi3                                    (rtx, rtx, rtx);
+extern rtx        gen_ssmulhssi3                                     (rtx, rtx, rtx);
+extern rtx        gen_ssmulhrssi3                                    (rtx, rtx, rtx);
+extern rtx        gen_ssmulhspv2hi3                                  (rtx, rtx, rtx);
+extern rtx        gen_ssmulhrspv2hi3                                 (rtx, rtx, rtx);
+extern rtx        gen_ssmulhspv4hi3                                  (rtx, rtx, rtx);
+extern rtx        gen_ssmulhrspv4hi3                                 (rtx, rtx, rtx);
+extern rtx        gen_ssmulhspv2si3                                  (rtx, rtx, rtx);
+extern rtx        gen_ssmulhrspv2si3                                 (rtx, rtx, rtx);
+extern rtx        gen_avgpv4qi3_floor                                (rtx, rtx, rtx);
+extern rtx        gen_avg_subpv4qi3_floor                            (rtx, rtx, rtx);
+extern rtx        gen_uavgpv4qi3_floor                               (rtx, rtx, rtx);
+extern rtx        gen_uavg_subpv4qi3_floor                           (rtx, rtx, rtx);
+extern rtx        gen_avgpv2hi3_floor                                (rtx, rtx, rtx);
+extern rtx        gen_avg_subpv2hi3_floor                            (rtx, rtx, rtx);
+extern rtx        gen_uavgpv2hi3_floor                               (rtx, rtx, rtx);
+extern rtx        gen_uavg_subpv2hi3_floor                           (rtx, rtx, rtx);
+extern rtx        gen_avgpv8qi3_floor                                (rtx, rtx, rtx);
+extern rtx        gen_avg_subpv8qi3_floor                            (rtx, rtx, rtx);
+extern rtx        gen_uavgpv8qi3_floor                               (rtx, rtx, rtx);
+extern rtx        gen_uavg_subpv8qi3_floor                           (rtx, rtx, rtx);
+extern rtx        gen_avgpv4hi3_floor                                (rtx, rtx, rtx);
+extern rtx        gen_avg_subpv4hi3_floor                            (rtx, rtx, rtx);
+extern rtx        gen_uavgpv4hi3_floor                               (rtx, rtx, rtx);
+extern rtx        gen_uavg_subpv4hi3_floor                           (rtx, rtx, rtx);
+extern rtx        gen_avgpv2si3_floor                                (rtx, rtx, rtx);
+extern rtx        gen_avg_subpv2si3_floor                            (rtx, rtx, rtx);
+extern rtx        gen_uavgpv2si3_floor                               (rtx, rtx, rtx);
+extern rtx        gen_uavg_subpv2si3_floor                           (rtx, rtx, rtx);
 extern rtx        gen_vec_cmppv4qipv4qi                              (rtx, rtx, rtx, rtx);
 extern rtx        gen_vec_cmppv2hipv2hi                              (rtx, rtx, rtx, rtx);
 extern rtx        gen_vec_cmppv8qipv8qi                              (rtx, rtx, rtx, rtx);
@@ -91951,10 +92100,88 @@ extern rtx        gen_vcond_mask_pv2hipv2hi                          (rtx, rtx, 
 extern rtx        gen_vcond_mask_pv8qipv8qi                          (rtx, rtx, rtx, rtx);
 extern rtx        gen_vcond_mask_pv4hipv4hi                          (rtx, rtx, rtx, rtx);
 extern rtx        gen_vcond_mask_pv2sipv2si                          (rtx, rtx, rtx, rtx);
+extern rtx        gen_andpv4qi3                                      (rtx, rtx, rtx);
+extern rtx        gen_iorpv4qi3                                      (rtx, rtx, rtx);
+extern rtx        gen_xorpv4qi3                                      (rtx, rtx, rtx);
+extern rtx        gen_andpv2hi3                                      (rtx, rtx, rtx);
+extern rtx        gen_iorpv2hi3                                      (rtx, rtx, rtx);
+extern rtx        gen_xorpv2hi3                                      (rtx, rtx, rtx);
+extern rtx        gen_andpv8qi3                                      (rtx, rtx, rtx);
+extern rtx        gen_iorpv8qi3                                      (rtx, rtx, rtx);
+extern rtx        gen_xorpv8qi3                                      (rtx, rtx, rtx);
+extern rtx        gen_andpv4hi3                                      (rtx, rtx, rtx);
+extern rtx        gen_iorpv4hi3                                      (rtx, rtx, rtx);
+extern rtx        gen_xorpv4hi3                                      (rtx, rtx, rtx);
+extern rtx        gen_andpv2si3                                      (rtx, rtx, rtx);
+extern rtx        gen_iorpv2si3                                      (rtx, rtx, rtx);
+extern rtx        gen_xorpv2si3                                      (rtx, rtx, rtx);
+extern rtx        gen_vec_initpv4qiqi                                (rtx, rtx);
+extern rtx        gen_vec_initpv2hihi                                (rtx, rtx);
+extern rtx        gen_vec_initpv8qiqi                                (rtx, rtx);
+extern rtx        gen_vec_initpv4hihi                                (rtx, rtx);
+extern rtx        gen_vec_initpv2sisi                                (rtx, rtx);
 extern rtx        gen_vec_setpv2hi                                   (rtx, rtx, rtx);
 extern rtx        gen_vec_setpv2si                                   (rtx, rtx, rtx);
+extern rtx        gen_riscv_zip8p_pv4qi                              (rtx, rtx, rtx);
+extern rtx        gen_vec_pack_ssat_pv4hi                            (rtx, rtx, rtx);
+extern rtx        gen_vec_pack_ssat_pv2si                            (rtx, rtx, rtx);
+extern rtx        gen_vec_pack_ssat_pv2hi                            (rtx, rtx, rtx);
 extern rtx        gen_vec_pack_trunc_pv2hi                           (rtx, rtx, rtx);
+extern rtx        gen_cadd90pv2hi3                                   (rtx, rtx, rtx);
+extern rtx        gen_cadd270pv2hi3                                  (rtx, rtx, rtx);
+extern rtx        gen_cadd90pv4hi3                                   (rtx, rtx, rtx);
+extern rtx        gen_cadd270pv4hi3                                  (rtx, rtx, rtx);
+extern rtx        gen_cadd90pv2si3                                   (rtx, rtx, rtx);
+extern rtx        gen_cadd270pv2si3                                  (rtx, rtx, rtx);
 extern rtx        gen_maddsidi4                                      (rtx, rtx, rtx, rtx);
 extern rtx        gen_umaddsidi4                                     (rtx, rtx, rtx, rtx);
+extern rtx        gen_extendpv4qipv4hi2                              (rtx, rtx);
+extern rtx        gen_zero_extendpv4qipv4hi2                         (rtx, rtx);
+extern rtx        gen_extendpv2hipv2si2                              (rtx, rtx);
+extern rtx        gen_zero_extendpv2hipv2si2                         (rtx, rtx);
+extern rtx        gen_vec_unpacks_lo_pv8qi                           (rtx, rtx);
+extern rtx        gen_vec_unpacku_lo_pv8qi                           (rtx, rtx);
+extern rtx        gen_vec_unpacks_lo_pv4hi                           (rtx, rtx);
+extern rtx        gen_vec_unpacku_lo_pv4hi                           (rtx, rtx);
+extern rtx        gen_vec_unpacks_hi_pv8qi                           (rtx, rtx);
+extern rtx        gen_vec_unpacku_hi_pv8qi                           (rtx, rtx);
+extern rtx        gen_vec_unpacks_hi_pv4hi                           (rtx, rtx);
+extern rtx        gen_vec_unpacku_hi_pv4hi                           (rtx, rtx);
+extern rtx        gen_vec_pack_trunc_pv4hi                           (rtx, rtx, rtx);
+extern rtx        gen_vec_pack_trunc_pv2si                           (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_smult_lo_pv8qi                       (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_umult_lo_pv8qi                       (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_smult_lo_pv4hi                       (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_umult_lo_pv4hi                       (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_smult_hi_pv8qi                       (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_umult_hi_pv8qi                       (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_smult_hi_pv4hi                       (rtx, rtx, rtx);
+extern rtx        gen_vec_widen_umult_hi_pv4hi                       (rtx, rtx, rtx);
+extern rtx        gen_reduc_plus_scal_pv4qi                          (rtx, rtx);
+extern rtx        gen_reduc_plus_scal_pv2hi                          (rtx, rtx);
+extern rtx        gen_reduc_plus_scal_pv8qi                          (rtx, rtx);
+extern rtx        gen_reduc_plus_scal_pv4hi                          (rtx, rtx);
+extern rtx        gen_reduc_plus_scal_pv2si                          (rtx, rtx);
+extern rtx        gen_widen_ssumpv2sipv8qi3                          (rtx, rtx, rtx);
+extern rtx        gen_widen_ssumpv2sipv4hi3                          (rtx, rtx, rtx);
+extern rtx        gen_widen_usumpv2sipv8qi3                          (rtx, rtx, rtx);
+extern rtx        gen_widen_usumpv2sipv4hi3                          (rtx, rtx, rtx);
+extern rtx        gen_sdot_prodpv2sipv8qi                            (rtx, rtx, rtx, rtx);
+extern rtx        gen_sdot_prodpv2sipv4hi                            (rtx, rtx, rtx, rtx);
+extern rtx        gen_udot_prodpv2sipv8qi                            (rtx, rtx, rtx, rtx);
+extern rtx        gen_udot_prodpv2sipv4hi                            (rtx, rtx, rtx, rtx);
+extern rtx        gen_usdot_prodpv2sipv8qi                           (rtx, rtx, rtx, rtx);
+extern rtx        gen_usdot_prodpv2sipv4hi                           (rtx, rtx, rtx, rtx);
+extern rtx        gen_usadpv2sipv8qi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_usadpv1dipv8qi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_usadpv2sipv4hi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_usadpv1dipv4hi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_ssadpv2sipv8qi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_ssadpv1dipv8qi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_ssadpv2sipv4hi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_ssadpv1dipv4hi                                 (rtx, rtx, rtx, rtx);
+extern rtx        gen_sdot_prodpv1dipv4hi                            (rtx, rtx, rtx, rtx);
+extern rtx        gen_udot_prodpv1dipv4hi                            (rtx, rtx, rtx, rtx);
+extern rtx        gen_usdot_prodpv1dipv4hi                           (rtx, rtx, rtx, rtx);
 
 #endif /* GCC_INSN_FLAGS_H */

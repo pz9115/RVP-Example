@@ -1077,6 +1077,13 @@ enum machine_mode
 #else
 #define V1DImode ((void) 0, E_V1DImode)
 #endif
+  E_PV1DImode,             /* config/riscv/riscv-modes.def:441 */
+#define HAVE_PV1DImode
+#ifdef USE_ENUM_MODES
+#define PV1DImode E_PV1DImode
+#else
+#define PV1DImode ((void) 0, E_PV1DImode)
+#endif
   E_RVVMF4x5HImode,        /* config/riscv/riscv-modes.def:262 */
 #define HAVE_RVVMF4x5HImode
 #ifdef USE_ENUM_MODES
@@ -1266,7 +1273,7 @@ enum machine_mode
 #else
 #define V2DImode ((void) 0, E_V2DImode)
 #endif
-  E_PV2DImode,             /* config/riscv/riscv-modes.def:441 */
+  E_PV2DImode,             /* config/riscv/riscv-modes.def:442 */
 #define HAVE_PV2DImode
 #ifdef USE_ENUM_MODES
 #define PV2DImode E_PV2DImode

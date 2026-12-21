@@ -93,6 +93,7 @@ mode_size_inline (machine_mode mode)
     case E_V2SImode: return 8;
     case E_PV2SImode: return 8;
     case E_V1DImode: return 8;
+    case E_PV1DImode: return 8;
     case E_V16QImode: return 16;
     case E_V8HImode: return 16;
     case E_PV8HImode: return 16;
@@ -267,6 +268,7 @@ mode_nunits_inline (machine_mode mode)
     case E_V2SImode: return 2;
     case E_PV2SImode: return 2;
     case E_V1DImode: return 1;
+    case E_PV1DImode: return 1;
     case E_V16QImode: return 16;
     case E_V8HImode: return 8;
     case E_PV8HImode: return 8;
@@ -520,6 +522,7 @@ mode_inner_inline (machine_mode mode)
     case E_V2SImode: return E_SImode;
     case E_PV2SImode: return E_SImode;
     case E_V1DImode: return E_DImode;
+    case E_PV1DImode: return E_DImode;
     case E_RVVMF4x5HImode: return E_HImode;
     case E_RVVMF2x5HImode: return E_HImode;
     case E_RVVM1x5HImode: return E_HImode;
@@ -910,6 +913,7 @@ mode_unit_size_inline (machine_mode mode)
     case E_V2SImode: return 4;
     case E_PV2SImode: return 4;
     case E_V1DImode: return 8;
+    case E_PV1DImode: return 8;
     case E_RVVMF4x5HImode: return 2;
     case E_RVVMF2x5HImode: return 2;
     case E_RVVM1x5HImode: return 2;
@@ -1300,6 +1304,7 @@ mode_unit_precision_inline (machine_mode mode)
     case E_V2SImode: return 4*BITS_PER_UNIT;
     case E_PV2SImode: return 4*BITS_PER_UNIT;
     case E_V1DImode: return 8*BITS_PER_UNIT;
+    case E_PV1DImode: return 8*BITS_PER_UNIT;
     case E_RVVMF4x5HImode: return 2*BITS_PER_UNIT;
     case E_RVVMF2x5HImode: return 2*BITS_PER_UNIT;
     case E_RVVM1x5HImode: return 2*BITS_PER_UNIT;

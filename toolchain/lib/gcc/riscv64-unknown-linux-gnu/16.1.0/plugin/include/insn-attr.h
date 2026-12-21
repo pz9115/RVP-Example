@@ -84,6 +84,9 @@ extern enum attr_vxrm_mode get_attr_vxrm_mode (rtx_insn *);
 
 #define HAVE_ATTR_frm_mode 1
 extern int get_attr_frm_mode (rtx_insn *);
+#define HAVE_ATTR_rvp_mulhi_acc 1
+extern enum attr_rvp_mulhi_acc get_attr_rvp_mulhi_acc (rtx_insn *);
+
 extern int num_delay_slots (rtx_insn *);
 extern int eligible_for_delay (rtx_insn *, int, rtx_insn *, int);
 

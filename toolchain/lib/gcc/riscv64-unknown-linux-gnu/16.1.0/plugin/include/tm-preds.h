@@ -1,5 +1,5 @@
 /* Generated automatically by the program 'build/genpreds'
-   from the machine description file '/home/pz9115/ry/riscv-gnu-toolchain/build-rvp-na-bundle/sources/gcc/gcc/config/riscv/riscv.md'.  */
+   from the machine description file '/tmp/rvp-sync-f71bfd58-CAxJzeD7/src/gcc/config/riscv/riscv.md'.  */
 
 #ifndef GCC_TM_PREDS_H
 #define GCC_TM_PREDS_H
@@ -25,6 +25,7 @@ extern bool comparison_operator (rtx, machine_mode);
 extern bool aligned_register_operand (rtx, machine_mode);
 extern bool const_arith_operand (rtx, machine_mode);
 extern bool arith_operand (rtx, machine_mode);
+extern bool riscv_p_bitwise_operand (rtx, machine_mode);
 extern bool prefetch_const_operand (rtx, machine_mode);
 extern bool zicbop_prefetch_operand (rtx, machine_mode);
 extern bool mips_prefetch_operand (rtx, machine_mode);
@@ -85,6 +86,7 @@ extern bool ne_operator (rtx, machine_mode);
 extern bool equality_operator (rtx, machine_mode);
 extern bool signed_order_operator (rtx, machine_mode);
 extern bool subreg_lowpart_operator (rtx, machine_mode);
+extern bool rvp_subreg_operator (rtx, machine_mode);
 extern bool fp_native_comparison (rtx, machine_mode);
 extern bool fp_scc_comparison (rtx, machine_mode);
 extern bool fp_branch_comparison (rtx, machine_mode);
@@ -164,6 +166,8 @@ extern bool ads_branch_bimm_operand (rtx, machine_mode);
 extern bool ads_imm_extract_operand (rtx, machine_mode);
 extern bool ads_extract_size_imm_si (rtx, machine_mode);
 extern bool ads_extract_size_imm_di (rtx, machine_mode);
+extern bool rvp_word_product_operand (rtx, machine_mode);
+extern bool rvp_low_word_packed_operand (rtx, machine_mode);
 extern bool const_int4_operand (rtx, machine_mode);
 extern bool sati_width4_operand (rtx, machine_mode);
 extern bool sati_width5_operand (rtx, machine_mode);
@@ -267,6 +271,7 @@ enum constraint_num
   CONSTRAINT_Yph06,
   CONSTRAINT_Yph22,
   CONSTRAINT_ads__Bext,
+  CONSTRAINT_Wpl,
   CONSTRAINT_Wpb,
   CONSTRAINT_Wpi,
   CONSTRAINT_Wpu,
